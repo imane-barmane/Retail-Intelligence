@@ -1,0 +1,18 @@
+# Data Engineering et streaming - conversions, Spark SQL, RDD et Structured Streaming
+pyspark==4.2.0
+openpyxl==3.1.5
+# Data Engineering - métriques mémoire facultatives des workers PySpark
+psutil==7.2.2
+
+# Machine Learning - calcul numérique
+numpy==2.5.4
+
+# Dashboard - interface, graphiques et lecture locale des Parquet
+streamlit==1.68.0
+plotly==7.2.0
+# Compatibilité PySpark 4.2.0 - Pandas 2.x pour les usages tableur du dashboard
+pandas==2.3.3
+pyarrow==26.0.1
+
+# Tests
+pytest==9.2.0

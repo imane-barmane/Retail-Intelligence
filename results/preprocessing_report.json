@@ -1,0 +1,509 @@
+{
+  "spark": {
+    "version": "4.2.0",
+    "master": "local[2]",
+    "sql_shuffle_partitions": 50
+  },
+  "regles_metier": {
+    "identifiants": "Chaînes conservées en colonnes *_source. Espaces extérieurs retirés; factures et produits mis en majuscules. Clients manquants laissés à null.",
+    "doublons": "Une occurrence est conservée par combinaison exacte des huit champs CSV, avant normalisation. Sans identifiant de ligne, des achats répétés peuvent être identiques.",
+    "description": "Mode par code normalisé après déduplication, avec départage lexicographique. Imputation seulement si au moins deux occurrences et majorité stricte. Sinon UNKNOWN.",
+    "priorite_categories": [
+      "invalid : champ obligatoire absent, test explicite ou quantité zéro",
+      "cancellation : facture préfixée par C",
+      "adjustment : frais, remises, ajustements, échantillons ou bons cadeaux identifiés",
+      "invalid : prix négatif sans motif précédent",
+      "zero_price : prix égal à zéro",
+      "return : quantité négative après application des règles précédentes",
+      "sale : quantité et prix positifs, sans motif précédent"
+    ],
+    "codes_non_marchands": [
+      "POST",
+      "DOT",
+      "C2",
+      "D",
+      "M",
+      "BANK CHARGES",
+      "AMAZONFEE",
+      "ADJUST",
+      "ADJUST2",
+      "B",
+      "CRUK",
+      "S"
+    ],
+    "autres_signaux_non_marchands": "Bons GIFT_0001_<montant> et descriptions source explicites de frais, ajustements, échantillons ou bons cadeaux. TEST001 et libellé explicite de test classés invalid. Un code inhabituel seul ne change pas la catégorie.",
+    "justification_codes": "Exemples EDA : POST/DOT (port), C2 (transport), D (remise), M (manuel), B (créance douteuse), CRUK (commission), S (échantillons), codes DCGS (marchandises).",
+    "dates": "Calendrier de la session UTC, horaires CSV sans offset. Jour ISO : 1 lundi à 7 dimanche.",
+    "montants": "Quantité × prix en Decimal signé. Les ventes positives et les autres catégories sont mesurées séparément, avant toute définition de chiffre d'affaires net."
+  },
+  "dimensions": {
+    "source": [
+      1067371,
+      8
+    ],
+    "df_clean": [
+      1033036,
+      30
+    ]
+  },
+  "etapes": {
+    "source_typee": {
+      "lignes": 1067371,
+      "quantite_signee": 10608492,
+      "montant_signe": "19287250.568",
+      "lignes_champs_types_nuls": 0
+    },
+    "deduplication_exacte": {
+      "lignes": 1033036,
+      "quantite_signee": 10409779,
+      "montant_signe": "18855533.698"
+    },
+    "normalisation": {
+      "lignes": 1033036,
+      "quantite_signee": 10409779,
+      "montant_signe": "18855533.698",
+      "descriptions_manquantes": 4275,
+      "clients_manquants": 235151,
+      "invoice_distinct": 53628,
+      "stock_code_distinct": 5131,
+      "customer_id_distinct": 5942,
+      "invoice_source_distinct": 53628,
+      "stock_code_source_distinct": 5305,
+      "customer_id_source_distinct": 5942
+    },
+    "jointure_et_features": {
+      "lignes": 1033036,
+      "quantite_signee": 10409779,
+      "montant_signe": "18855533.698",
+      "descriptions_completees": 3805,
+      "descriptions_inconnues": 470,
+      "descriptions_originales": 1028761,
+      "descriptions_finales_nulles": 0,
+      "is_cancellation": 19104,
+      "is_negative_quantity": 22496,
+      "is_zero_quantity": 0,
+      "is_missing_quantity": 0,
+      "is_negative_price": 5,
+      "is_zero_price": 6014,
+      "is_missing_price": 0,
+      "is_adjustment": 5802,
+      "is_unusual_stock_code": 5980,
+      "is_test": 16
+    },
+    "final_df_clean": {
+      "lignes": 1033036,
+      "quantite_signee": 10409779,
+      "montant_signe": "18855533.698"
+    }
+  },
+  "impacts_par_operation": {
+    "deduplication_exacte": {
+      "lignes": -34335,
+      "quantite_signee": -198713,
+      "montant_signe": "-431716.870"
+    },
+    "normalisation": {
+      "lignes": 0,
+      "quantite_signee": 0,
+      "montant_signe": "0.000"
+    },
+    "jointure_et_features": {
+      "lignes": 0,
+      "quantite_signee": 0,
+      "montant_signe": "0.000"
+    },
+    "final_df_clean": {
+      "lignes": 0,
+      "quantite_signee": 0,
+      "montant_signe": "0.000"
+    }
+  },
+  "doublons": {
+    "groupes": 32907,
+    "lignes_excedentaires": 34335,
+    "distinct_lignes": 1033036,
+    "drop_duplicates_lignes": 1033036,
+    "exemples": [
+      {
+        "Invoice": "555524",
+        "StockCode": "22698",
+        "Description": "PINK REGENCY TEACUP AND SAUCER",
+        "Quantity": "1",
+        "InvoiceDate": "2011-06-05 11:37:00",
+        "Price": "2.95",
+        "Customer ID": "16923",
+        "Country": "United Kingdom",
+        "count": 20
+      },
+      {
+        "Invoice": "555524",
+        "StockCode": "22697",
+        "Description": "GREEN REGENCY TEACUP AND SAUCER",
+        "Quantity": "1",
+        "InvoiceDate": "2011-06-05 11:37:00",
+        "Price": "2.95",
+        "Customer ID": "16923",
+        "Country": "United Kingdom",
+        "count": 12
+      },
+      {
+        "Invoice": "537224",
+        "StockCode": "70007",
+        "Description": "HI TEC ALPINE HAND WARMER",
+        "Quantity": "1",
+        "InvoiceDate": "2010-12-05 16:24:00",
+        "Price": "1.65",
+        "Customer ID": "13174",
+        "Country": "United Kingdom",
+        "count": 10
+      },
+      {
+        "Invoice": "572861",
+        "StockCode": "22775",
+        "Description": "PURPLE DRAWERKNOB ACRYLIC EDWARDIAN",
+        "Quantity": "12",
+        "InvoiceDate": "2011-10-26 12:46:00",
+        "Price": "1.25",
+        "Customer ID": "14102",
+        "Country": "United Kingdom",
+        "count": 8
+      },
+      {
+        "Invoice": "496431",
+        "StockCode": "84826",
+        "Description": "ASSTD DESIGN 3D PAPER STICKERS",
+        "Quantity": "1",
+        "InvoiceDate": "2010-02-01 12:30:00",
+        "Price": "0.85",
+        "Customer ID": "16415",
+        "Country": "United Kingdom",
+        "count": 6
+      },
+      {
+        "Invoice": "502660",
+        "StockCode": "17021",
+        "Description": "NAMASTE SWAGAT INCENSE",
+        "Quantity": "6",
+        "InvoiceDate": "2010-03-25 17:18:00",
+        "Price": "0.3",
+        "Customer ID": "13187",
+        "Country": "United Kingdom",
+        "count": 6
+      },
+      {
+        "Invoice": "525065",
+        "StockCode": "20894",
+        "Description": "HANGING BAUBLE T-LIGHT HOLDER LARGE",
+        "Quantity": "1",
+        "InvoiceDate": "2010-10-03 14:28:00",
+        "Price": "2.95",
+        "Customer ID": "16799",
+        "Country": "United Kingdom",
+        "count": 6
+      },
+      {
+        "Invoice": "534219",
+        "StockCode": "35953",
+        "Description": "FOLKART STAR CHRISTMAS DECORATIONS",
+        "Quantity": "1",
+        "InvoiceDate": "2010-11-21 16:13:00",
+        "Price": "1.25",
+        "Customer ID": "13230",
+        "Country": "United Kingdom",
+        "count": 6
+      }
+    ]
+  },
+  "descriptions": {
+    "codes": 4778,
+    "codes_avec_conflit": 1192,
+    "codes_correspondance_fiable": 4639,
+    "codes_sans_majorite_repetee": 139,
+    "manquantes_avant_jointure": 4275,
+    "completees": 3805,
+    "inconnues": 470
+  },
+  "categories": {
+    "sale": {
+      "lignes": 1003356,
+      "quantite_signee": 11188060,
+      "montant_signe": "19643778.307"
+    },
+    "cancellation": {
+      "lignes": 19100,
+      "quantite_signee": -476814,
+      "montant_signe": "-1462028.110"
+    },
+    "return": {
+      "lignes": 0,
+      "quantite_signee": 0,
+      "montant_signe": "0"
+    },
+    "adjustment": {
+      "lignes": 4617,
+      "quantite_signee": 24504,
+      "montant_signe": "673580.001"
+    },
+    "zero_price": {
+      "lignes": 5947,
+      "quantite_signee": -326027,
+      "montant_signe": "0.000"
+    },
+    "invalid": {
+      "lignes": 16,
+      "quantite_signee": 56,
+      "montant_signe": "203.500"
+    }
+  },
+  "dataframes": {
+    "df_clean": {
+      "lignes": 1033036,
+      "quantite_signee": 10409779,
+      "montant_signe": "18855533.698"
+    },
+    "df_sales": {
+      "lignes": 1003356,
+      "quantite_signee": 11188060,
+      "montant_signe": "19643778.307"
+    },
+    "df_returns": {
+      "lignes": 19100,
+      "quantite_signee": -476814,
+      "montant_signe": "-1462028.110"
+    },
+    "df_other": {
+      "lignes": 10580,
+      "quantite_signee": -301467,
+      "montant_signe": "673783.501"
+    },
+    "df_rfm": {
+      "lignes": 776596,
+      "quantite_signee": 10498755,
+      "montant_signe": "17068582.737"
+    }
+  },
+  "details_ventes": {
+    "non_positives": 0,
+    "sans_client": 226760,
+    "non_marchandises_ou_annulations": 0,
+    "codes_inhabituels_conserves": 143
+  },
+  "controles_qualite": {
+    "categories_autorisees_et_non_nulles": true,
+    "conservation_par_categorie": true,
+    "conservation_entre_vues": true,
+    "ventes_quantites_et_prix_positifs": true,
+    "ventes_sans_signaux_non_marchands": true,
+    "clients_rfm_tous_identifies": true,
+    "ventes_sans_client_conservees": true,
+    "source_concorde_eda": true,
+    "doublons_concordent_eda": true,
+    "champs_types_obligatoires_valides": true,
+    "distinct_et_drop_duplicates_concordent": true,
+    "normalisation_sans_perte_de_lignes_quantites_montants": true,
+    "jointure_sans_multiplication_ni_variation": true,
+    "descriptions_comptabilisees": true,
+    "features_sans_perte_de_lignes_quantites_montants": true
+  },
+  "schema_final": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "stock_code",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "invoice",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "quantity",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "invoice_date",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "unit_price",
+        "type": "decimal(11,3)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "customer_id",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "country",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "invoice_source",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "stock_code_source",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "customer_id_source",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "description_status",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "is_cancellation",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "is_negative_quantity",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "is_zero_quantity",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "is_missing_quantity",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "is_negative_price",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "is_zero_price",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "is_missing_price",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "is_adjustment",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "is_unusual_stock_code",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "is_test",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "transaction_type",
+        "type": "string",
+        "nullable": false,
+        "metadata": {}
+      },
+      {
+        "name": "amount",
+        "type": "decimal(22,3)",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "transaction_date",
+        "type": "date",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "year",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "month",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "year_month",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "day_of_week",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "is_customer_identified",
+        "type": "boolean",
+        "nullable": false,
+        "metadata": {}
+      }
+    ]
+  },
+  "temps_secondes": {
+    "lecture_et_typage": 16.464,
+    "verification_doublons": 14.062,
+    "distinct_8_champs": 7.413,
+    "drop_duplicates_8_champs": 11.995,
+    "normalisation": 17.777,
+    "referentiel_descriptions": 4.828,
+    "jointure_descriptions_et_features": 16.974,
+    "audit_vues_et_categories": 8.987,
+    "total": 102.634
+  },
+  "avertissements": [
+    "PySpark a emis un avertissement interne de compatibilite avec pandas >= 3.0.0.",
+    "Spark a tronque la representation textuelle d'un plan volumineux dans le journal.",
+    "Apres sauvegarde, le nettoyage de la passerelle Java sous Windows a affiche Access denied. Code de sortie : 0."
+  ]
+}

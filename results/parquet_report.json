@@ -1,0 +1,2788 @@
+{
+  "spark": {
+    "version": "4.2.0",
+    "master": "local[2]",
+    "sql_shuffle_partitions": 50
+  },
+  "datasets": {
+    "transactions_clean": {
+      "chemin": "data/processed/transactions_clean",
+      "avant": {
+        "profil": {
+          "lignes": 1033036,
+          "empreinte_multiensemble": "5082290749829403309331",
+          "nulles": {
+            "stock_code": 0,
+            "invoice": 0,
+            "description": 0,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 235151,
+            "country": 0,
+            "invoice_source": 0,
+            "stock_code_source": 0,
+            "customer_id_source": 235151,
+            "description_status": 0,
+            "is_cancellation": 0,
+            "is_negative_quantity": 0,
+            "is_zero_quantity": 0,
+            "is_missing_quantity": 0,
+            "is_negative_price": 0,
+            "is_zero_price": 0,
+            "is_missing_price": 0,
+            "is_adjustment": 0,
+            "is_unusual_stock_code": 0,
+            "is_test": 0,
+            "transaction_type": 0,
+            "amount": 0,
+            "transaction_date": 0,
+            "year": 0,
+            "month": 0,
+            "year_month": 0,
+            "day_of_week": 0,
+            "is_customer_identified": 0
+          },
+          "quantity": 10409779,
+          "amount": "18855533.698",
+          "invoice_date_bornes": {
+            "min": "2009-12-01 07:45:00",
+            "max": "2011-12-09 12:50:00"
+          },
+          "transaction_date_bornes": {
+            "min": "2009-12-01",
+            "max": "2011-12-09"
+          },
+          "clients_non_identifies": 235151
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_date",
+              "type": "timestamp",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "unit_price",
+              "type": "decimal(11,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "stock_code_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description_status",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_cancellation",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_adjustment",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_unusual_stock_code",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_test",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_type",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "amount",
+              "type": "decimal(22,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_date",
+              "type": "date",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year_month",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "day_of_week",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_customer_identified",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "apres": {
+        "profil": {
+          "lignes": 1033036,
+          "empreinte_multiensemble": "5082290749829403309331",
+          "nulles": {
+            "stock_code": 0,
+            "invoice": 0,
+            "description": 0,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 235151,
+            "country": 0,
+            "invoice_source": 0,
+            "stock_code_source": 0,
+            "customer_id_source": 235151,
+            "description_status": 0,
+            "is_cancellation": 0,
+            "is_negative_quantity": 0,
+            "is_zero_quantity": 0,
+            "is_missing_quantity": 0,
+            "is_negative_price": 0,
+            "is_zero_price": 0,
+            "is_missing_price": 0,
+            "is_adjustment": 0,
+            "is_unusual_stock_code": 0,
+            "is_test": 0,
+            "transaction_type": 0,
+            "amount": 0,
+            "transaction_date": 0,
+            "year": 0,
+            "month": 0,
+            "year_month": 0,
+            "day_of_week": 0,
+            "is_customer_identified": 0
+          },
+          "quantity": 10409779,
+          "amount": "18855533.698",
+          "invoice_date_bornes": {
+            "min": "2009-12-01 07:45:00",
+            "max": "2011-12-09 12:50:00"
+          },
+          "transaction_date_bornes": {
+            "min": "2009-12-01",
+            "max": "2011-12-09"
+          },
+          "clients_non_identifies": 235151
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_date",
+              "type": "timestamp",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "unit_price",
+              "type": "decimal(11,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "stock_code_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description_status",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_cancellation",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_adjustment",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_unusual_stock_code",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_test",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_type",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "amount",
+              "type": "decimal(22,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_date",
+              "type": "date",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year_month",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "day_of_week",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_customer_identified",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "octets": 25768289,
+      "nombre_fichiers": 4,
+      "codecs": [
+        "SNAPPY"
+      ],
+      "fichiers": [
+        {
+          "nom": "part-00000-ca3eb878-69cc-48c9-a226-49af47f93abb-c000.snappy.parquet",
+          "octets": 6437934
+        },
+        {
+          "nom": "part-00001-ca3eb878-69cc-48c9-a226-49af47f93abb-c000.snappy.parquet",
+          "octets": 6450371
+        },
+        {
+          "nom": "part-00002-ca3eb878-69cc-48c9-a226-49af47f93abb-c000.snappy.parquet",
+          "octets": 6447036
+        },
+        {
+          "nom": "part-00003-ca3eb878-69cc-48c9-a226-49af47f93abb-c000.snappy.parquet",
+          "octets": 6432948
+        }
+      ],
+      "partitionnement": {
+        "partitions_ecriture": 4,
+        "colonnes": [],
+        "strategie": "Répartition des lignes sur plusieurs fichiers.",
+        "option_etudiee": "partitionBy(year, month)",
+        "mois_distincts": 25,
+        "fichiers_minimum_estimes_avec_option": 25,
+        "octets_moyens_estimes_par_mois": 1030732,
+        "decision": "Quatre fichiers sans partitionnement par colonne. Le découpage mensuel imposerait au moins un fichier par mois, avec un faible volume moyen."
+      },
+      "controles": {
+        "schema_noms_types_precision": true,
+        "concordance_profil_et_empreinte": true,
+        "codec_snappy": true,
+        "nombre_fichiers_attendu": true
+      }
+    },
+    "sales": {
+      "chemin": "data/processed/sales",
+      "avant": {
+        "profil": {
+          "lignes": 1003356,
+          "empreinte_multiensemble": "4472783464543068962700",
+          "nulles": {
+            "stock_code": 0,
+            "invoice": 0,
+            "description": 0,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 226760,
+            "country": 0,
+            "invoice_source": 0,
+            "stock_code_source": 0,
+            "customer_id_source": 226760,
+            "description_status": 0,
+            "is_cancellation": 0,
+            "is_negative_quantity": 0,
+            "is_zero_quantity": 0,
+            "is_missing_quantity": 0,
+            "is_negative_price": 0,
+            "is_zero_price": 0,
+            "is_missing_price": 0,
+            "is_adjustment": 0,
+            "is_unusual_stock_code": 0,
+            "is_test": 0,
+            "transaction_type": 0,
+            "amount": 0,
+            "transaction_date": 0,
+            "year": 0,
+            "month": 0,
+            "year_month": 0,
+            "day_of_week": 0,
+            "is_customer_identified": 0
+          },
+          "quantity": 11188060,
+          "amount": "19643778.307",
+          "invoice_date_bornes": {
+            "min": "2009-12-01 07:45:00",
+            "max": "2011-12-09 12:50:00"
+          },
+          "transaction_date_bornes": {
+            "min": "2009-12-01",
+            "max": "2011-12-09"
+          },
+          "clients_non_identifies": 226760
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_date",
+              "type": "timestamp",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "unit_price",
+              "type": "decimal(11,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "stock_code_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description_status",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_cancellation",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_adjustment",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_unusual_stock_code",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_test",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_type",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "amount",
+              "type": "decimal(22,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_date",
+              "type": "date",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year_month",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "day_of_week",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_customer_identified",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "apres": {
+        "profil": {
+          "lignes": 1003356,
+          "empreinte_multiensemble": "4472783464543068962700",
+          "nulles": {
+            "stock_code": 0,
+            "invoice": 0,
+            "description": 0,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 226760,
+            "country": 0,
+            "invoice_source": 0,
+            "stock_code_source": 0,
+            "customer_id_source": 226760,
+            "description_status": 0,
+            "is_cancellation": 0,
+            "is_negative_quantity": 0,
+            "is_zero_quantity": 0,
+            "is_missing_quantity": 0,
+            "is_negative_price": 0,
+            "is_zero_price": 0,
+            "is_missing_price": 0,
+            "is_adjustment": 0,
+            "is_unusual_stock_code": 0,
+            "is_test": 0,
+            "transaction_type": 0,
+            "amount": 0,
+            "transaction_date": 0,
+            "year": 0,
+            "month": 0,
+            "year_month": 0,
+            "day_of_week": 0,
+            "is_customer_identified": 0
+          },
+          "quantity": 11188060,
+          "amount": "19643778.307",
+          "invoice_date_bornes": {
+            "min": "2009-12-01 07:45:00",
+            "max": "2011-12-09 12:50:00"
+          },
+          "transaction_date_bornes": {
+            "min": "2009-12-01",
+            "max": "2011-12-09"
+          },
+          "clients_non_identifies": 226760
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_date",
+              "type": "timestamp",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "unit_price",
+              "type": "decimal(11,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "stock_code_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description_status",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_cancellation",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_adjustment",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_unusual_stock_code",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_test",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_type",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "amount",
+              "type": "decimal(22,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_date",
+              "type": "date",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year_month",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "day_of_week",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_customer_identified",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "octets": 24086508,
+      "nombre_fichiers": 4,
+      "codecs": [
+        "SNAPPY"
+      ],
+      "fichiers": [
+        {
+          "nom": "part-00000-e31676ac-f573-424b-a650-6401fbb3fb81-c000.snappy.parquet",
+          "octets": 6015902
+        },
+        {
+          "nom": "part-00001-e31676ac-f573-424b-a650-6401fbb3fb81-c000.snappy.parquet",
+          "octets": 6027784
+        },
+        {
+          "nom": "part-00002-e31676ac-f573-424b-a650-6401fbb3fb81-c000.snappy.parquet",
+          "octets": 6025418
+        },
+        {
+          "nom": "part-00003-e31676ac-f573-424b-a650-6401fbb3fb81-c000.snappy.parquet",
+          "octets": 6017404
+        }
+      ],
+      "partitionnement": {
+        "partitions_ecriture": 4,
+        "colonnes": [],
+        "strategie": "Répartition des lignes sur plusieurs fichiers."
+      },
+      "controles": {
+        "schema_noms_types_precision": true,
+        "concordance_profil_et_empreinte": true,
+        "codec_snappy": true,
+        "nombre_fichiers_attendu": true
+      }
+    },
+    "returns": {
+      "chemin": "data/processed/returns",
+      "avant": {
+        "profil": {
+          "lignes": 19100,
+          "empreinte_multiensemble": "69094446819706248975",
+          "nulles": {
+            "stock_code": 0,
+            "invoice": 0,
+            "description": 0,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 714,
+            "country": 0,
+            "invoice_source": 0,
+            "stock_code_source": 0,
+            "customer_id_source": 714,
+            "description_status": 0,
+            "is_cancellation": 0,
+            "is_negative_quantity": 0,
+            "is_zero_quantity": 0,
+            "is_missing_quantity": 0,
+            "is_negative_price": 0,
+            "is_zero_price": 0,
+            "is_missing_price": 0,
+            "is_adjustment": 0,
+            "is_unusual_stock_code": 0,
+            "is_test": 0,
+            "transaction_type": 0,
+            "amount": 0,
+            "transaction_date": 0,
+            "year": 0,
+            "month": 0,
+            "year_month": 0,
+            "day_of_week": 0,
+            "is_customer_identified": 0
+          },
+          "quantity": -476814,
+          "amount": "-1462028.110",
+          "invoice_date_bornes": {
+            "min": "2009-12-01 10:33:00",
+            "max": "2011-12-09 11:58:00"
+          },
+          "transaction_date_bornes": {
+            "min": "2009-12-01",
+            "max": "2011-12-09"
+          },
+          "clients_non_identifies": 714
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_date",
+              "type": "timestamp",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "unit_price",
+              "type": "decimal(11,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "stock_code_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description_status",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_cancellation",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_adjustment",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_unusual_stock_code",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_test",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_type",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "amount",
+              "type": "decimal(22,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_date",
+              "type": "date",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year_month",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "day_of_week",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_customer_identified",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "apres": {
+        "profil": {
+          "lignes": 19100,
+          "empreinte_multiensemble": "69094446819706248975",
+          "nulles": {
+            "stock_code": 0,
+            "invoice": 0,
+            "description": 0,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 714,
+            "country": 0,
+            "invoice_source": 0,
+            "stock_code_source": 0,
+            "customer_id_source": 714,
+            "description_status": 0,
+            "is_cancellation": 0,
+            "is_negative_quantity": 0,
+            "is_zero_quantity": 0,
+            "is_missing_quantity": 0,
+            "is_negative_price": 0,
+            "is_zero_price": 0,
+            "is_missing_price": 0,
+            "is_adjustment": 0,
+            "is_unusual_stock_code": 0,
+            "is_test": 0,
+            "transaction_type": 0,
+            "amount": 0,
+            "transaction_date": 0,
+            "year": 0,
+            "month": 0,
+            "year_month": 0,
+            "day_of_week": 0,
+            "is_customer_identified": 0
+          },
+          "quantity": -476814,
+          "amount": "-1462028.110",
+          "invoice_date_bornes": {
+            "min": "2009-12-01 10:33:00",
+            "max": "2011-12-09 11:58:00"
+          },
+          "transaction_date_bornes": {
+            "min": "2009-12-01",
+            "max": "2011-12-09"
+          },
+          "clients_non_identifies": 714
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_date",
+              "type": "timestamp",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "unit_price",
+              "type": "decimal(11,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "stock_code_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description_status",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_cancellation",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_adjustment",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_unusual_stock_code",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_test",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_type",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "amount",
+              "type": "decimal(22,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_date",
+              "type": "date",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year_month",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "day_of_week",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_customer_identified",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "octets": 662600,
+      "nombre_fichiers": 1,
+      "codecs": [
+        "SNAPPY"
+      ],
+      "fichiers": [
+        {
+          "nom": "part-00000-5c0cddca-9cb5-45d6-b0fc-a9c88cc7dc40-c000.snappy.parquet",
+          "octets": 662600
+        }
+      ],
+      "partitionnement": {
+        "partitions_ecriture": 1,
+        "colonnes": [],
+        "strategie": "Un fichier pour ce petit dataset."
+      },
+      "controles": {
+        "schema_noms_types_precision": true,
+        "concordance_profil_et_empreinte": true,
+        "codec_snappy": true,
+        "nombre_fichiers_attendu": true
+      }
+    },
+    "other_transactions": {
+      "chemin": "data/processed/other_transactions",
+      "avant": {
+        "profil": {
+          "lignes": 10580,
+          "empreinte_multiensemble": "540412838466628097656",
+          "nulles": {
+            "stock_code": 0,
+            "invoice": 0,
+            "description": 0,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 7677,
+            "country": 0,
+            "invoice_source": 0,
+            "stock_code_source": 0,
+            "customer_id_source": 7677,
+            "description_status": 0,
+            "is_cancellation": 0,
+            "is_negative_quantity": 0,
+            "is_zero_quantity": 0,
+            "is_missing_quantity": 0,
+            "is_negative_price": 0,
+            "is_zero_price": 0,
+            "is_missing_price": 0,
+            "is_adjustment": 0,
+            "is_unusual_stock_code": 0,
+            "is_test": 0,
+            "transaction_type": 0,
+            "amount": 0,
+            "transaction_date": 0,
+            "year": 0,
+            "month": 0,
+            "year_month": 0,
+            "day_of_week": 0,
+            "is_customer_identified": 0
+          },
+          "quantity": -301467,
+          "amount": "673783.501",
+          "invoice_date_bornes": {
+            "min": "2009-12-01 09:28:00",
+            "max": "2011-12-09 12:50:00"
+          },
+          "transaction_date_bornes": {
+            "min": "2009-12-01",
+            "max": "2011-12-09"
+          },
+          "clients_non_identifies": 7677
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_date",
+              "type": "timestamp",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "unit_price",
+              "type": "decimal(11,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "stock_code_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description_status",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_cancellation",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_adjustment",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_unusual_stock_code",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_test",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_type",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "amount",
+              "type": "decimal(22,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_date",
+              "type": "date",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year_month",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "day_of_week",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_customer_identified",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "apres": {
+        "profil": {
+          "lignes": 10580,
+          "empreinte_multiensemble": "540412838466628097656",
+          "nulles": {
+            "stock_code": 0,
+            "invoice": 0,
+            "description": 0,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 7677,
+            "country": 0,
+            "invoice_source": 0,
+            "stock_code_source": 0,
+            "customer_id_source": 7677,
+            "description_status": 0,
+            "is_cancellation": 0,
+            "is_negative_quantity": 0,
+            "is_zero_quantity": 0,
+            "is_missing_quantity": 0,
+            "is_negative_price": 0,
+            "is_zero_price": 0,
+            "is_missing_price": 0,
+            "is_adjustment": 0,
+            "is_unusual_stock_code": 0,
+            "is_test": 0,
+            "transaction_type": 0,
+            "amount": 0,
+            "transaction_date": 0,
+            "year": 0,
+            "month": 0,
+            "year_month": 0,
+            "day_of_week": 0,
+            "is_customer_identified": 0
+          },
+          "quantity": -301467,
+          "amount": "673783.501",
+          "invoice_date_bornes": {
+            "min": "2009-12-01 09:28:00",
+            "max": "2011-12-09 12:50:00"
+          },
+          "transaction_date_bornes": {
+            "min": "2009-12-01",
+            "max": "2011-12-09"
+          },
+          "clients_non_identifies": 7677
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_date",
+              "type": "timestamp",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "unit_price",
+              "type": "decimal(11,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "stock_code_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description_status",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_cancellation",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_adjustment",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_unusual_stock_code",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_test",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_type",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "amount",
+              "type": "decimal(22,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_date",
+              "type": "date",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year_month",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "day_of_week",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_customer_identified",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "octets": 400706,
+      "nombre_fichiers": 1,
+      "codecs": [
+        "SNAPPY"
+      ],
+      "fichiers": [
+        {
+          "nom": "part-00000-cb5be710-0c58-46f5-ac26-3413ca0d045e-c000.snappy.parquet",
+          "octets": 400706
+        }
+      ],
+      "partitionnement": {
+        "partitions_ecriture": 1,
+        "colonnes": [],
+        "strategie": "Un fichier pour ce petit dataset."
+      },
+      "controles": {
+        "schema_noms_types_precision": true,
+        "concordance_profil_et_empreinte": true,
+        "codec_snappy": true,
+        "nombre_fichiers_attendu": true
+      }
+    },
+    "rfm_input": {
+      "chemin": "data/processed/rfm_input",
+      "avant": {
+        "profil": {
+          "lignes": 776596,
+          "empreinte_multiensemble": "5626489808805601335992",
+          "nulles": {
+            "stock_code": 0,
+            "invoice": 0,
+            "description": 0,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 0,
+            "country": 0,
+            "invoice_source": 0,
+            "stock_code_source": 0,
+            "customer_id_source": 0,
+            "description_status": 0,
+            "is_cancellation": 0,
+            "is_negative_quantity": 0,
+            "is_zero_quantity": 0,
+            "is_missing_quantity": 0,
+            "is_negative_price": 0,
+            "is_zero_price": 0,
+            "is_missing_price": 0,
+            "is_adjustment": 0,
+            "is_unusual_stock_code": 0,
+            "is_test": 0,
+            "transaction_type": 0,
+            "amount": 0,
+            "transaction_date": 0,
+            "year": 0,
+            "month": 0,
+            "year_month": 0,
+            "day_of_week": 0,
+            "is_customer_identified": 0
+          },
+          "quantity": 10498755,
+          "amount": "17068582.737",
+          "invoice_date_bornes": {
+            "min": "2009-12-01 07:45:00",
+            "max": "2011-12-09 12:50:00"
+          },
+          "transaction_date_bornes": {
+            "min": "2009-12-01",
+            "max": "2011-12-09"
+          },
+          "clients_non_identifies": 0
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_date",
+              "type": "timestamp",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "unit_price",
+              "type": "decimal(11,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "stock_code_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description_status",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_cancellation",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_quantity",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_price",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_adjustment",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_unusual_stock_code",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "is_test",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_type",
+              "type": "string",
+              "nullable": false,
+              "metadata": {}
+            },
+            {
+              "name": "amount",
+              "type": "decimal(22,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_date",
+              "type": "date",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year_month",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "day_of_week",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_customer_identified",
+              "type": "boolean",
+              "nullable": false,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "apres": {
+        "profil": {
+          "lignes": 776596,
+          "empreinte_multiensemble": "5626489808805601335992",
+          "nulles": {
+            "stock_code": 0,
+            "invoice": 0,
+            "description": 0,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 0,
+            "country": 0,
+            "invoice_source": 0,
+            "stock_code_source": 0,
+            "customer_id_source": 0,
+            "description_status": 0,
+            "is_cancellation": 0,
+            "is_negative_quantity": 0,
+            "is_zero_quantity": 0,
+            "is_missing_quantity": 0,
+            "is_negative_price": 0,
+            "is_zero_price": 0,
+            "is_missing_price": 0,
+            "is_adjustment": 0,
+            "is_unusual_stock_code": 0,
+            "is_test": 0,
+            "transaction_type": 0,
+            "amount": 0,
+            "transaction_date": 0,
+            "year": 0,
+            "month": 0,
+            "year_month": 0,
+            "day_of_week": 0,
+            "is_customer_identified": 0
+          },
+          "quantity": 10498755,
+          "amount": "17068582.737",
+          "invoice_date_bornes": {
+            "min": "2009-12-01 07:45:00",
+            "max": "2011-12-09 12:50:00"
+          },
+          "transaction_date_bornes": {
+            "min": "2009-12-01",
+            "max": "2011-12-09"
+          },
+          "clients_non_identifies": 0
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_date",
+              "type": "timestamp",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "unit_price",
+              "type": "decimal(11,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "invoice_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "stock_code_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "customer_id_source",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "description_status",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_cancellation",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_quantity",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_negative_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_zero_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_missing_price",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_adjustment",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_unusual_stock_code",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_test",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_type",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "amount",
+              "type": "decimal(22,3)",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "transaction_date",
+              "type": "date",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "month",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "year_month",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "day_of_week",
+              "type": "integer",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "is_customer_identified",
+              "type": "boolean",
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "octets": 18597283,
+      "nombre_fichiers": 3,
+      "codecs": [
+        "SNAPPY"
+      ],
+      "fichiers": [
+        {
+          "nom": "part-00000-1197b6ea-002d-49a5-94d4-1206d0e95275-c000.snappy.parquet",
+          "octets": 6193019
+        },
+        {
+          "nom": "part-00001-1197b6ea-002d-49a5-94d4-1206d0e95275-c000.snappy.parquet",
+          "octets": 6198117
+        },
+        {
+          "nom": "part-00002-1197b6ea-002d-49a5-94d4-1206d0e95275-c000.snappy.parquet",
+          "octets": 6206147
+        }
+      ],
+      "partitionnement": {
+        "partitions_ecriture": 3,
+        "colonnes": [],
+        "strategie": "Répartition des lignes sur plusieurs fichiers."
+      },
+      "controles": {
+        "schema_noms_types_precision": true,
+        "concordance_profil_et_empreinte": true,
+        "codec_snappy": true,
+        "nombre_fichiers_attendu": true
+      }
+    },
+    "customers": {
+      "chemin": "data/processed/customers",
+      "avant": {
+        "profil": {
+          "lignes": 5942,
+          "empreinte_multiensemble": "488639196880592759147",
+          "nulles": {
+            "customer_id": 0
+          },
+          "cles_distinctes": 5942
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "apres": {
+        "profil": {
+          "lignes": 5942,
+          "empreinte_multiensemble": "488639196880592759147",
+          "nulles": {
+            "customer_id": 0
+          },
+          "cles_distinctes": 5942
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "customer_id",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "octets": 28727,
+      "nombre_fichiers": 1,
+      "codecs": [
+        "SNAPPY"
+      ],
+      "fichiers": [
+        {
+          "nom": "part-00000-256a4e00-be8a-4dbe-ad96-f5be1b243e30-c000.snappy.parquet",
+          "octets": 28727
+        }
+      ],
+      "partitionnement": {
+        "partitions_ecriture": 1,
+        "colonnes": [],
+        "strategie": "Un fichier pour ce petit dataset."
+      },
+      "controles": {
+        "schema_noms_types_precision": true,
+        "concordance_profil_et_empreinte": true,
+        "codec_snappy": true,
+        "nombre_fichiers_attendu": true
+      }
+    },
+    "products": {
+      "chemin": "data/processed/products",
+      "avant": {
+        "profil": {
+          "lignes": 5131,
+          "empreinte_multiensemble": "-443613534782496062243",
+          "nulles": {
+            "stock_code": 0,
+            "catalog_description": 353
+          },
+          "cles_distinctes": 5131
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "catalog_description",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "apres": {
+        "profil": {
+          "lignes": 5131,
+          "empreinte_multiensemble": "-443613534782496062243",
+          "nulles": {
+            "stock_code": 0,
+            "catalog_description": 353
+          },
+          "cles_distinctes": 5131
+        },
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "stock_code",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            },
+            {
+              "name": "catalog_description",
+              "type": "string",
+              "nullable": true,
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "octets": 108340,
+      "nombre_fichiers": 1,
+      "codecs": [
+        "SNAPPY"
+      ],
+      "fichiers": [
+        {
+          "nom": "part-00000-d97e046f-c6d4-4194-a866-c20705e0e963-c000.snappy.parquet",
+          "octets": 108340
+        }
+      ],
+      "partitionnement": {
+        "partitions_ecriture": 1,
+        "colonnes": [],
+        "strategie": "Un fichier pour ce petit dataset."
+      },
+      "controles": {
+        "schema_noms_types_precision": true,
+        "concordance_profil_et_empreinte": true,
+        "codec_snappy": true,
+        "nombre_fichiers_attendu": true
+      }
+    }
+  },
+  "benchmark": {
+    "csv_original_octets": 94248800,
+    "parquet_temporaire": {
+      "octets": 7165837,
+      "nombre_fichiers": 1,
+      "codecs": [
+        "SNAPPY"
+      ],
+      "fichiers": [
+        {
+          "nom": "part-00000-f9c0d7a7-b151-4995-904c-be3fe121887b-c000.snappy.parquet",
+          "octets": 7165837
+        }
+      ]
+    },
+    "lignes_et_schema_identiques": true,
+    "mesures": {
+      "selection_trois_colonnes": {
+        "premier_passage_secondes": {
+          "csv": 1.497,
+          "parquet": 0.483
+        },
+        "repetitions_secondes": {
+          "csv": [
+            1.289,
+            1.218,
+            1.205
+          ],
+          "parquet": [
+            0.375,
+            0.34,
+            0.354
+          ]
+        },
+        "mediane_repetitions_secondes": {
+          "csv": 1.218,
+          "parquet": 0.354
+        },
+        "resultats_identiques": true
+      },
+      "agregation_par_pays": {
+        "premier_passage_secondes": {
+          "csv": 2.139,
+          "parquet": 0.805
+        },
+        "repetitions_secondes": {
+          "csv": [
+            2.033,
+            1.934,
+            1.816
+          ],
+          "parquet": [
+            0.714,
+            0.668,
+            0.626
+          ]
+        },
+        "mediane_repetitions_secondes": {
+          "csv": 1.934,
+          "parquet": 0.668
+        },
+        "resultats_identiques": true
+      }
+    },
+    "conditions": "Premier passage chronométré sans cache Spark, puis trois répétitions sans persist. Les caches du système ne sont pas purgés; un état froid disque n'est pas garanti, notamment après l'écriture du Parquet temporaire. L'ordre alterne entre les formats.",
+    "note_taille": "Le Parquet temporaire a le même périmètre que le CSV. Les exports nettoyés ont un périmètre différent et se recouvrent."
+  },
+  "controles_qualite": {
+    "avant_ecriture": {
+      "transactions_clean_reference": true,
+      "sales_reference": true,
+      "returns_reference": true,
+      "other_transactions_reference": true,
+      "rfm_input_reference": true,
+      "colonnes_clean_reference": true,
+      "customers_cles_uniques_et_effectif": true,
+      "products_cles_uniques_et_effectif": true,
+      "sales_clients_non_identifies": true,
+      "rfm_input_clients_non_identifies": true,
+      "reconciliation_vues": true
+    },
+    "apres_relecture": {
+      "transactions_clean_reference": true,
+      "sales_reference": true,
+      "returns_reference": true,
+      "other_transactions_reference": true,
+      "rfm_input_reference": true,
+      "colonnes_clean_reference": true,
+      "customers_cles_uniques_et_effectif": true,
+      "products_cles_uniques_et_effectif": true,
+      "sales_clients_non_identifies": true,
+      "rfm_input_clients_non_identifies": true,
+      "reconciliation_vues": true
+    }
+  },
+  "temps_secondes": {
+    "preparation_reutilisee": 45.141,
+    "controle_avant_transactions_clean": 8.281,
+    "controle_avant_sales": 6.269,
+    "controle_avant_returns": 2.243,
+    "controle_avant_other_transactions": 1.996,
+    "controle_avant_rfm_input": 2.914,
+    "controle_avant_customers": 3.438,
+    "controle_avant_products": 2.245,
+    "ecriture_transactions_clean": 7.773,
+    "relecture_transactions_clean": 4.667,
+    "ecriture_sales": 5.521,
+    "relecture_sales": 3.293,
+    "ecriture_returns": 1.299,
+    "relecture_returns": 0.543,
+    "ecriture_other_transactions": 1.308,
+    "relecture_other_transactions": 0.388,
+    "ecriture_rfm_input": 4.947,
+    "relecture_rfm_input": 3.024,
+    "ecriture_customers": 0.389,
+    "relecture_customers": 0.352,
+    "ecriture_products": 0.496,
+    "relecture_products": 0.673,
+    "benchmark_ecriture_temporaire": 4.735,
+    "benchmark_total": 29.342,
+    "validation_et_benchmark_total": 140.395
+  },
+  "avertissements": [
+    "Premier passage sans cache Spark; un cache disque froid ne peut pas être garanti.",
+    "Les empreintes ignorent l'ordre des lignes. La nullabilité du schéma Parquet peut différer.",
+    "PySpark a emis un avertissement interne de compatibilite avec pandas >= 3.0.0.",
+    "Spark a tronque la representation textuelle d'un plan dans le journal.",
+    "Apres publication, le nettoyage de la passerelle Java sous Windows a affiche Access denied. Code de sortie : 0."
+  ]
+}

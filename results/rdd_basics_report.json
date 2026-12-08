@@ -1,0 +1,196 @@
+{
+  "spark": {
+    "version": "4.2.0",
+    "master": "local[2]",
+    "sql_shuffle_partitions": 50
+  },
+  "transactions_attendues": 1067371,
+  "transactions_lues": 1067371,
+  "nombre_colonnes": 8,
+  "partitions_fichier": {
+    "texte_brut": 3,
+    "transactions_csv": 1
+  },
+  "echantillon_texte": [
+    "Invoice,StockCode,Description,Quantity,InvoiceDate,Price,Customer ID,Country",
+    "489434,85048,15CM CHRISTMAS GLASS BALL 20 LIGHTS,12,2009-12-01 07:45:00,6.95,13085,United Kingdom",
+    "489434,79323P,PINK CHERRY LIGHTS,12,2009-12-01 07:45:00,6.75,13085,United Kingdom"
+  ],
+  "taille_echantillon_partitionnement": 20,
+  "comparaison_num_slices": {
+    "2": {
+      "nombre_partitions": 2,
+      "tailles": [
+        10,
+        10
+      ],
+      "factures_par_partition": [
+        [
+          "489434",
+          "489434",
+          "489434",
+          "489434",
+          "489434",
+          "489434",
+          "489434",
+          "489434",
+          "489435",
+          "489435"
+        ],
+        [
+          "489435",
+          "489435",
+          "489436",
+          "489436",
+          "489436",
+          "489436",
+          "489436",
+          "489436",
+          "489436",
+          "489436"
+        ]
+      ]
+    },
+    "4": {
+      "nombre_partitions": 4,
+      "tailles": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "factures_par_partition": [
+        [
+          "489434",
+          "489434",
+          "489434",
+          "489434",
+          "489434"
+        ],
+        [
+          "489434",
+          "489434",
+          "489434",
+          "489435",
+          "489435"
+        ],
+        [
+          "489435",
+          "489435",
+          "489436",
+          "489436",
+          "489436"
+        ],
+        [
+          "489436",
+          "489436",
+          "489436",
+          "489436",
+          "489436"
+        ]
+      ]
+    },
+    "8": {
+      "nombre_partitions": 8,
+      "tailles": [
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4
+      ],
+      "factures_par_partition": [
+        [
+          "489434",
+          "489434"
+        ],
+        [
+          "489434",
+          "489434"
+        ],
+        [
+          "489434",
+          "489434"
+        ],
+        [
+          "489434",
+          "489434",
+          "489435",
+          "489435"
+        ],
+        [
+          "489435",
+          "489435"
+        ],
+        [
+          "489436",
+          "489436"
+        ],
+        [
+          "489436",
+          "489436"
+        ],
+        [
+          "489436",
+          "489436",
+          "489436",
+          "489436"
+        ]
+      ]
+    }
+  },
+  "echantillons_cle_valeur": {
+    "pays_quantite": [
+      [
+        "United Kingdom",
+        12
+      ],
+      [
+        "United Kingdom",
+        12
+      ],
+      [
+        "United Kingdom",
+        12
+      ]
+    ],
+    "produit_quantite": [
+      [
+        "85048",
+        12
+      ],
+      [
+        "79323P",
+        12
+      ],
+      [
+        "79323W",
+        12
+      ]
+    ],
+    "facture_montant": [
+      [
+        "489434",
+        "83.400000000000000"
+      ],
+      [
+        "489434",
+        "81.000000000000000"
+      ],
+      [
+        "489434",
+        "81.000000000000000"
+      ]
+    ]
+  },
+  "observations": [
+    "Les 20 transactions sont réparties à parts égales avec 2 et 4 partitions. Avec 8 partitions, les tailles observées sont [2, 2, 2, 4, 2, 2, 2, 4].",
+    "En mode local[2], deux tâches peuvent s'exécuter en parallèle. Augmenter numSlices augmente le nombre de tâches pour ce même échantillon.",
+    "Le texte brut a 3 partitions. Le lecteur CSV multiligne produit 1 partition(s) pour ce fichier unique.",
+    "La configuration SQL de 50 partitions concerne les échanges de données et ne détermine pas le nombre de partitions de lecture ou de parallelize().",
+    "Le montant est calculé par transaction (quantité × prix unitaire). Les montants sont écrits sous forme de chaînes décimales dans le JSON."
+  ]
+}

@@ -58,3 +58,5 @@ logs/
 /data/processed/**/*.crc
 .DS_Store
 Thumbs.db
+machine_learning/resultats/**/*.crc
+machine_learning/resultats/**/_SUCCESS

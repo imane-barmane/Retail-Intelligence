@@ -58,5 +58,14 @@ logs/
 /data/processed/**/*.crc
 .DS_Store
 Thumbs.db
+
+# Connecteur MySQL local pour Spark JDBC
+/libs/mysql-connector-j-*.jar
+
+# Exports historiques Spark et zone de préparation locale
+/data/.kpi-*/
+/data/analytics/**/_temporary/
+/data/analytics/**/_SUCCESS
+/data/analytics/**/*.crc
 machine_learning/resultats/**/*.crc
 machine_learning/resultats/**/_SUCCESS

@@ -1,0 +1,197 @@
+{
+  "source": "data/processed",
+  "perimetre": "historique uniquement",
+  "avertissement": "Décembre 2011 incomplet, jusqu'au 9 inclus.",
+  "versions": {
+    "spark": "4.2.0",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1"
+  },
+  "compression": "SNAPPY",
+  "tables": {
+    "sales_summary": {
+      "lignes": 1,
+      "cle": [
+        "id"
+      ],
+      "schema_spark": {
+        "id": "bigint",
+        "ventes": "decimal(24,3)",
+        "retours_signes": "decimal(24,3)",
+        "net_commercial": "decimal(24,3)",
+        "commandes": "bigint",
+        "acheteurs": "bigint",
+        "panier_moyen": "decimal(24,3)",
+        "anonymes": "decimal(24,3)",
+        "lignes_anonymes": "bigint",
+        "anomalies": "bigint"
+      },
+      "schema_arrow": {
+        "id": "int64",
+        "ventes": "decimal128(24, 3)",
+        "retours_signes": "decimal128(24, 3)",
+        "net_commercial": "decimal128(24, 3)",
+        "commandes": "int64",
+        "acheteurs": "int64",
+        "panier_moyen": "decimal128(24, 3)",
+        "anonymes": "decimal128(24, 3)",
+        "lignes_anonymes": "int64",
+        "anomalies": "int64"
+      },
+      "egalite_source": true,
+      "pandas_pyarrow": true,
+      "sommes_gbp": {
+        "ventes": "19643778.307"
+      }
+    },
+    "monthly_sales": {
+      "lignes": 25,
+      "cle": [
+        "mois"
+      ],
+      "schema_spark": {
+        "mois": "string",
+        "lignes": "bigint",
+        "commandes": "bigint",
+        "ventes": "decimal(24,3)",
+        "precedent": "decimal(24,3)",
+        "variation": "decimal(24,3)",
+        "variation_pct": "decimal(24,2)",
+        "dernier_jour": "date",
+        "incomplet": "bigint"
+      },
+      "schema_arrow": {
+        "mois": "string",
+        "lignes": "int64",
+        "commandes": "int64",
+        "ventes": "decimal128(24, 3)",
+        "precedent": "decimal128(24, 3)",
+        "variation": "decimal128(24, 3)",
+        "variation_pct": "decimal128(24, 2)",
+        "dernier_jour": "date32[day]",
+        "incomplet": "int64"
+      },
+      "egalite_source": true,
+      "pandas_pyarrow": true,
+      "sommes_gbp": {
+        "ventes": "19643778.307"
+      }
+    },
+    "country_sales": {
+      "lignes": 43,
+      "cle": [
+        "country"
+      ],
+      "schema_spark": {
+        "country": "string",
+        "commandes": "bigint",
+        "quantite": "bigint",
+        "ventes": "decimal(24,3)"
+      },
+      "schema_arrow": {
+        "country": "string",
+        "commandes": "int64",
+        "quantite": "int64",
+        "ventes": "decimal128(24, 3)"
+      },
+      "egalite_source": true,
+      "pandas_pyarrow": true,
+      "sommes_gbp": {
+        "ventes": "19643778.307"
+      }
+    },
+    "product_sales": {
+      "lignes": 4724,
+      "cle": [
+        "stock_code"
+      ],
+      "schema_spark": {
+        "stock_code": "string",
+        "quantite": "bigint",
+        "montant": "decimal(24,3)"
+      },
+      "schema_arrow": {
+        "stock_code": "string",
+        "quantite": "int64",
+        "montant": "decimal128(24, 3)"
+      },
+      "egalite_source": true,
+      "pandas_pyarrow": true,
+      "sommes_gbp": {
+        "montant": "19643778.307"
+      }
+    },
+    "top_products_by_country": {
+      "lignes": 215,
+      "cle": [
+        "country",
+        "position_pays"
+      ],
+      "schema_spark": {
+        "country": "string",
+        "stock_code": "string",
+        "quantite": "bigint",
+        "montant": "decimal(24,3)",
+        "position_pays": "bigint"
+      },
+      "schema_arrow": {
+        "country": "string",
+        "stock_code": "string",
+        "quantite": "int64",
+        "montant": "decimal128(24, 3)",
+        "position_pays": "int64"
+      },
+      "egalite_source": true,
+      "pandas_pyarrow": true,
+      "sommes_gbp": {
+        "montant": "836320.770"
+      }
+    },
+    "top_customers": {
+      "lignes": 10,
+      "cle": [
+        "customer_id"
+      ],
+      "schema_spark": {
+        "customer_id": "string",
+        "commandes": "bigint",
+        "ventes": "decimal(24,3)",
+        "panier": "decimal(24,3)",
+        "produits": "bigint",
+        "dernier_achat": "date"
+      },
+      "schema_arrow": {
+        "customer_id": "string",
+        "commandes": "int64",
+        "ventes": "decimal128(24, 3)",
+        "panier": "decimal128(24, 3)",
+        "produits": "int64",
+        "dernier_achat": "date32[day]"
+      },
+      "egalite_source": true,
+      "pandas_pyarrow": true,
+      "sommes_gbp": {
+        "ventes": "2109703.870"
+      }
+    }
+  },
+  "indicateurs": {
+    "id": 1,
+    "ventes": "19643778.307",
+    "retours_signes": "-1462028.110",
+    "net_commercial": "18181750.197",
+    "commandes": 39516,
+    "acheteurs": 5852,
+    "panier_moyen": "497.109",
+    "anonymes": "2575195.570",
+    "lignes_anonymes": 226760,
+    "anomalies": 0
+  },
+  "rapprochement_produits": {
+    "produits": 4724,
+    "references_trouvees": 4724,
+    "ventes": "19643778.307",
+    "quantite": 11188060
+  },
+  "temps_secondes": 75.783
+}

@@ -482,19 +482,19 @@
       ],
       "fichiers": [
         {
-          "nom": "part-00000-ca3eb878-69cc-48c9-a226-49af47f93abb-c000.snappy.parquet",
+          "nom": "part-00000-ba6c398b-b10c-4ea0-a9d5-38d386f04e13-c000.snappy.parquet",
           "octets": 6437934
         },
         {
-          "nom": "part-00001-ca3eb878-69cc-48c9-a226-49af47f93abb-c000.snappy.parquet",
+          "nom": "part-00001-ba6c398b-b10c-4ea0-a9d5-38d386f04e13-c000.snappy.parquet",
           "octets": 6450371
         },
         {
-          "nom": "part-00002-ca3eb878-69cc-48c9-a226-49af47f93abb-c000.snappy.parquet",
+          "nom": "part-00002-ba6c398b-b10c-4ea0-a9d5-38d386f04e13-c000.snappy.parquet",
           "octets": 6447036
         },
         {
-          "nom": "part-00003-ca3eb878-69cc-48c9-a226-49af47f93abb-c000.snappy.parquet",
+          "nom": "part-00003-ba6c398b-b10c-4ea0-a9d5-38d386f04e13-c000.snappy.parquet",
           "octets": 6432948
         }
       ],
@@ -992,19 +992,19 @@
       ],
       "fichiers": [
         {
-          "nom": "part-00000-e31676ac-f573-424b-a650-6401fbb3fb81-c000.snappy.parquet",
+          "nom": "part-00000-be96cc2b-2738-4b38-9b1d-1599eae3cc36-c000.snappy.parquet",
           "octets": 6015902
         },
         {
-          "nom": "part-00001-e31676ac-f573-424b-a650-6401fbb3fb81-c000.snappy.parquet",
+          "nom": "part-00001-be96cc2b-2738-4b38-9b1d-1599eae3cc36-c000.snappy.parquet",
           "octets": 6027784
         },
         {
-          "nom": "part-00002-e31676ac-f573-424b-a650-6401fbb3fb81-c000.snappy.parquet",
+          "nom": "part-00002-be96cc2b-2738-4b38-9b1d-1599eae3cc36-c000.snappy.parquet",
           "octets": 6025418
         },
         {
-          "nom": "part-00003-e31676ac-f573-424b-a650-6401fbb3fb81-c000.snappy.parquet",
+          "nom": "part-00003-be96cc2b-2738-4b38-9b1d-1599eae3cc36-c000.snappy.parquet",
           "octets": 6017404
         }
       ],
@@ -1497,7 +1497,7 @@
       ],
       "fichiers": [
         {
-          "nom": "part-00000-5c0cddca-9cb5-45d6-b0fc-a9c88cc7dc40-c000.snappy.parquet",
+          "nom": "part-00000-4f7ae93d-915b-4c4b-9ca1-ae11d2d5ccd7-c000.snappy.parquet",
           "octets": 662600
         }
       ],
@@ -1990,7 +1990,7 @@
       ],
       "fichiers": [
         {
-          "nom": "part-00000-cb5be710-0c58-46f5-ac26-3413ca0d045e-c000.snappy.parquet",
+          "nom": "part-00000-62e50eef-367c-40f9-ad45-c8315118dafc-c000.snappy.parquet",
           "octets": 400706
         }
       ],
@@ -2483,15 +2483,15 @@
       ],
       "fichiers": [
         {
-          "nom": "part-00000-1197b6ea-002d-49a5-94d4-1206d0e95275-c000.snappy.parquet",
+          "nom": "part-00000-99827bec-24ac-441c-914c-6da1a051c5c1-c000.snappy.parquet",
           "octets": 6193019
         },
         {
-          "nom": "part-00001-1197b6ea-002d-49a5-94d4-1206d0e95275-c000.snappy.parquet",
+          "nom": "part-00001-99827bec-24ac-441c-914c-6da1a051c5c1-c000.snappy.parquet",
           "octets": 6198117
         },
         {
-          "nom": "part-00002-1197b6ea-002d-49a5-94d4-1206d0e95275-c000.snappy.parquet",
+          "nom": "part-00002-99827bec-24ac-441c-914c-6da1a051c5c1-c000.snappy.parquet",
           "octets": 6206147
         }
       ],
@@ -2558,7 +2558,7 @@
       ],
       "fichiers": [
         {
-          "nom": "part-00000-256a4e00-be8a-4dbe-ad96-f5be1b243e30-c000.snappy.parquet",
+          "nom": "part-00000-968554b1-f1c7-4511-bd11-8c1a33632a9d-c000.snappy.parquet",
           "octets": 28727
         }
       ],
@@ -2639,7 +2639,7 @@
       ],
       "fichiers": [
         {
-          "nom": "part-00000-d97e046f-c6d4-4194-a866-c20705e0e963-c000.snappy.parquet",
+          "nom": "part-00000-bdf33123-5d2c-4b36-b216-46bf60f7b3f1-c000.snappy.parquet",
           "octets": 108340
         }
       ],
@@ -2666,7 +2666,7 @@
       ],
       "fichiers": [
         {
-          "nom": "part-00000-f9c0d7a7-b151-4995-904c-be3fe121887b-c000.snappy.parquet",
+          "nom": "part-00000-af85847f-2c4c-48b9-8d61-9e42b872a8fc-c000.snappy.parquet",
           "octets": 7165837
         }
       ]
@@ -2675,47 +2675,47 @@
     "mesures": {
       "selection_trois_colonnes": {
         "premier_passage_secondes": {
-          "csv": 1.497,
-          "parquet": 0.483
+          "csv": 1.633,
+          "parquet": 0.443
         },
         "repetitions_secondes": {
           "csv": [
-            1.289,
-            1.218,
-            1.205
+            1.254,
+            1.138,
+            1.806
           ],
           "parquet": [
-            0.375,
-            0.34,
-            0.354
+            0.362,
+            0.305,
+            0.366
           ]
         },
         "mediane_repetitions_secondes": {
-          "csv": 1.218,
-          "parquet": 0.354
+          "csv": 1.254,
+          "parquet": 0.362
         },
         "resultats_identiques": true
       },
       "agregation_par_pays": {
         "premier_passage_secondes": {
-          "csv": 2.139,
-          "parquet": 0.805
+          "csv": 2.256,
+          "parquet": 0.679
         },
         "repetitions_secondes": {
           "csv": [
-            2.033,
-            1.934,
-            1.816
+            1.694,
+            1.813,
+            1.885
           ],
           "parquet": [
-            0.714,
-            0.668,
-            0.626
+            0.605,
+            0.708,
+            0.611
           ]
         },
         "mediane_repetitions_secondes": {
-          "csv": 1.934,
-          "parquet": 0.668
+          "csv": 1.813,
+          "parquet": 0.611
         },
         "resultats_identiques": true
       }
@@ -2752,37 +2752,34 @@
     }
   },
   "temps_secondes": {
-    "preparation_reutilisee": 45.141,
-    "controle_avant_transactions_clean": 8.281,
-    "controle_avant_sales": 6.269,
-    "controle_avant_returns": 2.243,
-    "controle_avant_other_transactions": 1.996,
-    "controle_avant_rfm_input": 2.914,
-    "controle_avant_customers": 3.438,
-    "controle_avant_products": 2.245,
-    "ecriture_transactions_clean": 7.773,
-    "relecture_transactions_clean": 4.667,
-    "ecriture_sales": 5.521,
-    "relecture_sales": 3.293,
-    "ecriture_returns": 1.299,
-    "relecture_returns": 0.543,
-    "ecriture_other_transactions": 1.308,
-    "relecture_other_transactions": 0.388,
-    "ecriture_rfm_input": 4.947,
-    "relecture_rfm_input": 3.024,
-    "ecriture_customers": 0.389,
-    "relecture_customers": 0.352,
-    "ecriture_products": 0.496,
-    "relecture_products": 0.673,
-    "benchmark_ecriture_temporaire": 4.735,
-    "benchmark_total": 29.342,
-    "validation_et_benchmark_total": 140.395
+    "preparation_reutilisee": 31.471,
+    "controle_avant_transactions_clean": 4.713,
+    "controle_avant_sales": 3.895,
+    "controle_avant_returns": 1.552,
+    "controle_avant_other_transactions": 1.449,
+    "controle_avant_rfm_input": 3.275,
+    "controle_avant_customers": 4.799,
+    "controle_avant_products": 1.978,
+    "ecriture_transactions_clean": 8.1,
+    "relecture_transactions_clean": 4.373,
+    "ecriture_sales": 5.708,
+    "relecture_sales": 3.149,
+    "ecriture_returns": 2.237,
+    "relecture_returns": 0.637,
+    "ecriture_other_transactions": 1.499,
+    "relecture_other_transactions": 0.47,
+    "ecriture_rfm_input": 5.494,
+    "relecture_rfm_input": 3.386,
+    "ecriture_customers": 0.44,
+    "relecture_customers": 0.463,
+    "ecriture_products": 0.543,
+    "relecture_products": 0.401,
+    "benchmark_ecriture_temporaire": 5.474,
+    "benchmark_total": 29.174,
+    "validation_et_benchmark_total": 122.448
   },
   "avertissements": [
     "Premier passage sans cache Spark; un cache disque froid ne peut pas être garanti.",
-    "Les empreintes ignorent l'ordre des lignes. La nullabilité du schéma Parquet peut différer.",
-    "PySpark a emis un avertissement interne de compatibilite avec pandas >= 3.0.0.",
-    "Spark a tronque la representation textuelle d'un plan dans le journal.",
-    "Apres publication, le nettoyage de la passerelle Java sous Windows a affiche Access denied. Code de sortie : 0."
+    "Les empreintes ignorent l'ordre des lignes. La nullabilité du schéma Parquet peut différer."
   ]
 }

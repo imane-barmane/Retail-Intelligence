@@ -20943,19 +20943,15 @@
     }
   },
   "temps_secondes": {
-    "profil_formats_source": 14.526,
-    "comptage_et_cache": 17.162,
-    "valeurs_manquantes_et_conversions": 5.109,
-    "doublons_exacts": 8.407,
-    "indicateurs_globaux": 7.515,
-    "describe_et_summary": 7.654,
-    "codes_et_signaux_non_commerciaux": 3.552,
-    "agregations_commerciales": 4.953,
-    "analyse_totale": 75.181
+    "profil_formats_source": 7.858,
+    "comptage_et_cache": 7.769,
+    "valeurs_manquantes_et_conversions": 2.167,
+    "doublons_exacts": 4.037,
+    "indicateurs_globaux": 3.785,
+    "describe_et_summary": 3.959,
+    "codes_et_signaux_non_commerciaux": 3.304,
+    "agregations_commerciales": 3.274,
+    "analyse_totale": 39.537
   },
-  "avertissements": [
-    "PySpark a emis un avertissement interne de compatibilite avec pandas >= 3.0.0.",
-    "Spark a tronque la representation textuelle d'un plan volumineux dans le journal.",
-    "Apres sauvegarde, le nettoyage de la passerelle Java sous Windows a affiche Access denied. Code de sortie : 0."
-  ]
+  "avertissements": []
 }

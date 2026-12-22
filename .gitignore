@@ -67,3 +67,5 @@ Thumbs.db
 /data/analytics/**/_temporary/
 /data/analytics/**/_SUCCESS
 /data/analytics/**/*.crc
+machine_learning/resultats/**/*.crc
+machine_learning/resultats/**/_SUCCESS

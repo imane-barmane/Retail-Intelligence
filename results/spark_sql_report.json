@@ -1,0 +1,2373 @@
+{
+  "spark": {
+    "version": "4.2.0",
+    "master": "local[2]",
+    "sql_shuffle_partitions": 50
+  },
+  "definitions": [
+    "Net commercial = ventes positives + annulations et retours signés. Les autres lignes sont exclues.",
+    "Commandes = factures distinctes de sales. Panier = ventes positives / commandes, anonymes inclus.",
+    "Les classements et séries utilisent sales. Les clients actifs sont classés par fréquence puis montant.",
+    "Montants décimaux en GBP. Décembre 2011 est incomplet (jusqu’au 9 inclus)."
+  ],
+  "temps_secondes": {
+    "ouverture_vues": 3.197,
+    "perimetres": 2.621,
+    "hors_ventes": 0.861,
+    "indicateurs": 2.083,
+    "top_10_quantite": 1.342,
+    "top_10_montant": 1.351,
+    "evolution_mensuelle": 2.877,
+    "ventes_par_pays": 1.969,
+    "top_5_par_pays": 1.391,
+    "clients_actifs": 2.91,
+    "audit": 0.878,
+    "total_hors_demarrage_et_export": 22.967
+  },
+  "controles_qualite": {
+    "retours_signes": true,
+    "integrite": true,
+    "partition": true,
+    "net": true,
+    "pays": true,
+    "mois": true,
+    "dataframes_transactions_clean": true,
+    "dataframes_sales": true,
+    "dataframes_returns": true,
+    "dataframes_other_transactions": true,
+    "anonymes": true,
+    "dataframes_mois": true,
+    "dataframes_classement": true,
+    "rdd_source": true,
+    "apres_deduplication": true
+  },
+  "perimetres": [
+    {
+      "vue": "transactions_clean",
+      "lignes": 1033036,
+      "quantite": 10409779,
+      "montant": "18855533.698"
+    },
+    {
+      "vue": "sales",
+      "lignes": 1003356,
+      "quantite": 11188060,
+      "montant": "19643778.307"
+    },
+    {
+      "vue": "returns",
+      "lignes": 19100,
+      "quantite": -476814,
+      "montant": "-1462028.110"
+    },
+    {
+      "vue": "other_transactions",
+      "lignes": 10580,
+      "quantite": -301467,
+      "montant": "673783.501"
+    }
+  ],
+  "hors_ventes": [
+    {
+      "transaction_type": "adjustment",
+      "lignes": 4617,
+      "montant_signe": "673580.001"
+    },
+    {
+      "transaction_type": "cancellation",
+      "lignes": 19100,
+      "montant_signe": "-1462028.110"
+    },
+    {
+      "transaction_type": "invalid",
+      "lignes": 16,
+      "montant_signe": "203.500"
+    },
+    {
+      "transaction_type": "zero_price",
+      "lignes": 5947,
+      "montant_signe": "0.000"
+    }
+  ],
+  "indicateurs": [
+    {
+      "ventes": "19643778.307",
+      "retours_signes": "-1462028.110",
+      "net_commercial": "18181750.197",
+      "commandes": 39516,
+      "acheteurs": 5852,
+      "panier_moyen": "497.109",
+      "anonymes": "2575195.570",
+      "lignes_anonymes": 226760,
+      "anomalies": 0
+    }
+  ],
+  "top_10_quantite": [
+    {
+      "stock_code": "84077",
+      "catalog_description": "WORLD WAR 2 GLIDERS ASSTD DESIGNS",
+      "quantite": 106139,
+      "montant": "24445.610"
+    },
+    {
+      "stock_code": "85099B",
+      "catalog_description": "JUMBO BAG RED RETROSPOT",
+      "quantite": 97176,
+      "montant": "182680.980"
+    },
+    {
+      "stock_code": "21212",
+      "catalog_description": "PACK OF 72 RETROSPOT CAKE CASES",
+      "quantite": 94884,
+      "montant": "51825.150"
+    },
+    {
+      "stock_code": "85123A",
+      "catalog_description": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "quantite": 94719,
+      "montant": "261168.730"
+    },
+    {
+      "stock_code": "22197",
+      "catalog_description": "SMALL POPCORN HOLDER",
+      "quantite": 88499,
+      "montant": "79520.200"
+    },
+    {
+      "stock_code": "23843",
+      "catalog_description": "PAPER CRAFT , LITTLE BIRDIE",
+      "quantite": 80995,
+      "montant": "168469.600"
+    },
+    {
+      "stock_code": "84879",
+      "catalog_description": "ASSORTED COLOUR BIRD ORNAMENT",
+      "quantite": 80082,
+      "montant": "129324.490"
+    },
+    {
+      "stock_code": "23166",
+      "catalog_description": "MEDIUM CERAMIC TOP STORAGE JAR",
+      "quantite": 78033,
+      "montant": "81700.920"
+    },
+    {
+      "stock_code": "17003",
+      "catalog_description": "BROCADE RING PURSE",
+      "quantite": 70369,
+      "montant": "14766.420"
+    },
+    {
+      "stock_code": "21977",
+      "catalog_description": "PACK OF 60 PINK PAISLEY CAKE CASES",
+      "quantite": 56061,
+      "montant": "28081.730"
+    }
+  ],
+  "top_10_montant": [
+    {
+      "stock_code": "22423",
+      "catalog_description": "REGENCY CAKESTAND 3 TIER",
+      "quantite": 26478,
+      "montant": "330590.320"
+    },
+    {
+      "stock_code": "85123A",
+      "catalog_description": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "quantite": 94719,
+      "montant": "261168.730"
+    },
+    {
+      "stock_code": "85099B",
+      "catalog_description": "JUMBO BAG RED RETROSPOT",
+      "quantite": 97176,
+      "montant": "182680.980"
+    },
+    {
+      "stock_code": "23843",
+      "catalog_description": "PAPER CRAFT , LITTLE BIRDIE",
+      "quantite": 80995,
+      "montant": "168469.600"
+    },
+    {
+      "stock_code": "47566",
+      "catalog_description": "PARTY BUNTING",
+      "quantite": 28200,
+      "montant": "148318.280"
+    },
+    {
+      "stock_code": "84879",
+      "catalog_description": "ASSORTED COLOUR BIRD ORNAMENT",
+      "quantite": 80082,
+      "montant": "129324.490"
+    },
+    {
+      "stock_code": "22086",
+      "catalog_description": "PAPER CHAIN KIT 50'S CHRISTMAS",
+      "quantite": 35084,
+      "montant": "117760.290"
+    },
+    {
+      "stock_code": "23166",
+      "catalog_description": "MEDIUM CERAMIC TOP STORAGE JAR",
+      "quantite": 78033,
+      "montant": "81700.920"
+    },
+    {
+      "stock_code": "79321",
+      "catalog_description": "CHILLI LIGHTS",
+      "quantite": 15841,
+      "montant": "80540.880"
+    },
+    {
+      "stock_code": "22197",
+      "catalog_description": "SMALL POPCORN HOLDER",
+      "quantite": 88499,
+      "montant": "79520.200"
+    }
+  ],
+  "evolution_mensuelle": [
+    {
+      "mois": "2009-12",
+      "lignes": 43320,
+      "commandes": 1666,
+      "ventes": "797901.160",
+      "precedent": null,
+      "variation": null,
+      "variation_pct": null,
+      "dernier_jour": "2009-12-23",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-01",
+      "lignes": 30178,
+      "commandes": 1049,
+      "ventes": "612297.422",
+      "precedent": "797901.160",
+      "variation": "-185603.738",
+      "variation_pct": "-23.26",
+      "dernier_jour": "2010-01-31",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-02",
+      "lignes": 27817,
+      "commandes": 1189,
+      "ventes": "537909.676",
+      "precedent": "612297.422",
+      "variation": "-74387.746",
+      "variation_pct": "-12.15",
+      "dernier_jour": "2010-02-28",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-03",
+      "lignes": 39610,
+      "commandes": 1647,
+      "ventes": "761705.981",
+      "precedent": "537909.676",
+      "variation": "223796.305",
+      "variation_pct": "41.60",
+      "dernier_jour": "2010-03-31",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-04",
+      "lignes": 32667,
+      "commandes": 1435,
+      "ventes": "646340.932",
+      "precedent": "761705.981",
+      "variation": "-115365.049",
+      "variation_pct": "-15.15",
+      "dernier_jour": "2010-04-30",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-05",
+      "lignes": 33226,
+      "commandes": 1484,
+      "ventes": "643492.030",
+      "precedent": "646340.932",
+      "variation": "-2848.902",
+      "variation_pct": "-0.44",
+      "dernier_jour": "2010-05-30",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-06",
+      "lignes": 38211,
+      "commandes": 1612,
+      "ventes": "696583.190",
+      "precedent": "643492.030",
+      "variation": "53091.160",
+      "variation_pct": "8.25",
+      "dernier_jour": "2010-06-30",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-07",
+      "lignes": 31943,
+      "commandes": 1507,
+      "ventes": "632994.320",
+      "precedent": "696583.190",
+      "variation": "-63588.870",
+      "variation_pct": "-9.13",
+      "dernier_jour": "2010-07-30",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-08",
+      "lignes": 31953,
+      "commandes": 1402,
+      "ventes": "674037.720",
+      "precedent": "632994.320",
+      "variation": "41043.400",
+      "variation_pct": "6.48",
+      "dernier_jour": "2010-08-31",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-09",
+      "lignes": 40415,
+      "commandes": 1789,
+      "ventes": "869243.121",
+      "precedent": "674037.720",
+      "variation": "195205.401",
+      "variation_pct": "28.96",
+      "dernier_jour": "2010-09-30",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-10",
+      "lignes": 56706,
+      "commandes": 2244,
+      "ventes": "1094435.980",
+      "precedent": "869243.121",
+      "variation": "225192.859",
+      "variation_pct": "25.91",
+      "dernier_jour": "2010-10-31",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-11",
+      "lignes": 74771,
+      "commandes": 2719,
+      "ventes": "1429700.782",
+      "precedent": "1094435.980",
+      "variation": "335264.802",
+      "variation_pct": "30.63",
+      "dernier_jour": "2010-11-30",
+      "incomplet": false
+    },
+    {
+      "mois": "2010-12",
+      "lignes": 40826,
+      "commandes": 1550,
+      "ventes": "775638.360",
+      "precedent": "1429700.782",
+      "variation": "-654062.422",
+      "variation_pct": "-45.75",
+      "dernier_jour": "2010-12-23",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-01",
+      "lignes": 33902,
+      "commandes": 1081,
+      "ventes": "670380.240",
+      "precedent": "775638.360",
+      "variation": "-105258.120",
+      "variation_pct": "-13.57",
+      "dernier_jour": "2011-01-31",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-02",
+      "lignes": 26741,
+      "commandes": 1093,
+      "ventes": "507799.870",
+      "precedent": "670380.240",
+      "variation": "-162580.370",
+      "variation_pct": "-24.25",
+      "dernier_jour": "2011-02-28",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-03",
+      "lignes": 35301,
+      "commandes": 1440,
+      "ventes": "689833.510",
+      "precedent": "507799.870",
+      "variation": "182033.640",
+      "variation_pct": "35.85",
+      "dernier_jour": "2011-03-31",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-04",
+      "lignes": 28743,
+      "commandes": 1235,
+      "ventes": "515377.991",
+      "precedent": "689833.510",
+      "variation": "-174455.519",
+      "variation_pct": "-25.29",
+      "dernier_jour": "2011-04-28",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-05",
+      "lignes": 35732,
+      "commandes": 1668,
+      "ventes": "739953.000",
+      "precedent": "515377.991",
+      "variation": "224575.009",
+      "variation_pct": "43.57",
+      "dernier_jour": "2011-05-31",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-06",
+      "lignes": 35512,
+      "commandes": 1525,
+      "ventes": "737558.980",
+      "precedent": "739953.000",
+      "variation": "-2394.020",
+      "variation_pct": "-0.32",
+      "dernier_jour": "2011-06-30",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-07",
+      "lignes": 38194,
+      "commandes": 1452,
+      "ventes": "688219.341",
+      "precedent": "737558.980",
+      "variation": "-49339.639",
+      "variation_pct": "-6.69",
+      "dernier_jour": "2011-07-31",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-08",
+      "lignes": 34106,
+      "commandes": 1339,
+      "ventes": "724133.170",
+      "precedent": "688219.341",
+      "variation": "35913.829",
+      "variation_pct": "5.22",
+      "dernier_jour": "2011-08-31",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-09",
+      "lignes": 48696,
+      "commandes": 1818,
+      "ventes": "1028320.381",
+      "precedent": "724133.170",
+      "variation": "304187.211",
+      "variation_pct": "42.01",
+      "dernier_jour": "2011-09-30",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-10",
+      "lignes": 58306,
+      "commandes": 2005,
+      "ventes": "1103314.250",
+      "precedent": "1028320.381",
+      "variation": "74993.869",
+      "variation_pct": "7.29",
+      "dernier_jour": "2011-10-31",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-11",
+      "lignes": 81727,
+      "commandes": 2751,
+      "ventes": "1452115.980",
+      "precedent": "1103314.250",
+      "variation": "348801.730",
+      "variation_pct": "31.61",
+      "dernier_jour": "2011-11-30",
+      "incomplet": false
+    },
+    {
+      "mois": "2011-12",
+      "lignes": 24753,
+      "commandes": 816,
+      "ventes": "614490.920",
+      "precedent": "1452115.980",
+      "variation": "-837625.060",
+      "variation_pct": "-57.68",
+      "dernier_jour": "2011-12-09",
+      "incomplet": true
+    }
+  ],
+  "ventes_par_pays": [
+    {
+      "country": "United Kingdom",
+      "commandes": 36184,
+      "quantite": 9176189,
+      "ventes": "16800936.056"
+    },
+    {
+      "country": "EIRE",
+      "commandes": 581,
+      "quantite": 336088,
+      "ventes": "623414.160"
+    },
+    {
+      "country": "Netherlands",
+      "commandes": 216,
+      "quantite": 383625,
+      "ventes": "549773.410"
+    },
+    {
+      "country": "Germany",
+      "commandes": 753,
+      "quantite": 223089,
+      "ventes": "383289.001"
+    },
+    {
+      "country": "France",
+      "commandes": 598,
+      "quantite": 270582,
+      "ventes": "311090.290"
+    },
+    {
+      "country": "Australia",
+      "commandes": 89,
+      "quantite": 103753,
+      "ventes": "167800.010"
+    },
+    {
+      "country": "Spain",
+      "commandes": 144,
+      "quantite": 49996,
+      "ventes": "97766.750"
+    },
+    {
+      "country": "Switzerland",
+      "commandes": 85,
+      "quantite": 52612,
+      "ventes": "94024.590"
+    },
+    {
+      "country": "Sweden",
+      "commandes": 99,
+      "quantite": 88537,
+      "ventes": "86319.140"
+    },
+    {
+      "country": "Denmark",
+      "commandes": 42,
+      "quantite": 237406,
+      "ventes": "67422.690"
+    },
+    {
+      "country": "Belgium",
+      "commandes": 143,
+      "quantite": 34347,
+      "ventes": "56993.170"
+    },
+    {
+      "country": "Portugal",
+      "commandes": 85,
+      "quantite": 27535,
+      "ventes": "47338.270"
+    },
+    {
+      "country": "Channel Islands",
+      "commandes": 54,
+      "quantite": 21389,
+      "ventes": "44030.330"
+    },
+    {
+      "country": "Japan",
+      "commandes": 33,
+      "quantite": 31643,
+      "ventes": "43023.910"
+    },
+    {
+      "country": "Norway",
+      "commandes": 39,
+      "quantite": 23556,
+      "ventes": "38575.360"
+    },
+    {
+      "country": "Italy",
+      "commandes": 59,
+      "quantite": 15235,
+      "ventes": "28937.500"
+    },
+    {
+      "country": "Finland",
+      "commandes": 54,
+      "quantite": 14265,
+      "ventes": "25180.100"
+    },
+    {
+      "country": "Cyprus",
+      "commandes": 35,
+      "quantite": 10946,
+      "ventes": "24484.260"
+    },
+    {
+      "country": "Austria",
+      "commandes": 40,
+      "quantite": 11499,
+      "ventes": "20297.010"
+    },
+    {
+      "country": "Greece",
+      "commandes": 18,
+      "quantite": 7716,
+      "ventes": "18711.190"
+    },
+    {
+      "country": "Hong Kong",
+      "commandes": 9,
+      "quantite": 7014,
+      "ventes": "13666.450"
+    },
+    {
+      "country": "Singapore",
+      "commandes": 8,
+      "quantite": 6987,
+      "ventes": "13158.160"
+    },
+    {
+      "country": "Israel",
+      "commandes": 10,
+      "quantite": 5538,
+      "ventes": "11328.810"
+    },
+    {
+      "country": "Unspecified",
+      "commandes": 24,
+      "quantite": 6729,
+      "ventes": "10927.160"
+    },
+    {
+      "country": "United Arab Emirates",
+      "commandes": 12,
+      "quantite": 7316,
+      "ventes": "10273.230"
+    },
+    {
+      "country": "Poland",
+      "commandes": 28,
+      "quantite": 5677,
+      "ventes": "10214.290"
+    },
+    {
+      "country": "USA",
+      "commandes": 16,
+      "quantite": 5259,
+      "ventes": "7920.010"
+    },
+    {
+      "country": "Iceland",
+      "commandes": 8,
+      "quantite": 2967,
+      "ventes": "4921.530"
+    },
+    {
+      "country": "Lithuania",
+      "commandes": 6,
+      "quantite": 2306,
+      "ventes": "4892.680"
+    },
+    {
+      "country": "Malta",
+      "commandes": 7,
+      "quantite": 2505,
+      "ventes": "4757.340"
+    },
+    {
+      "country": "Canada",
+      "commandes": 7,
+      "quantite": 3656,
+      "ventes": "4332.100"
+    },
+    {
+      "country": "RSA",
+      "commandes": 3,
+      "quantite": 1969,
+      "ventes": "3369.030"
+    },
+    {
+      "country": "Bahrain",
+      "commandes": 10,
+      "quantite": 1339,
+      "ventes": "3109.790"
+    },
+    {
+      "country": "Thailand",
+      "commandes": 2,
+      "quantite": 2552,
+      "ventes": "3070.540"
+    },
+    {
+      "country": "Lebanon",
+      "commandes": 2,
+      "quantite": 458,
+      "ventes": "1905.580"
+    },
+    {
+      "country": "Brazil",
+      "commandes": 2,
+      "quantite": 545,
+      "ventes": "1411.870"
+    },
+    {
+      "country": "Bermuda",
+      "commandes": 1,
+      "quantite": 2798,
+      "ventes": "1253.140"
+    },
+    {
+      "country": "European Community",
+      "commandes": 3,
+      "quantite": 490,
+      "ventes": "1159.250"
+    },
+    {
+      "country": "Korea",
+      "commandes": 2,
+      "quantite": 700,
+      "ventes": "1118.510"
+    },
+    {
+      "country": "Czech Republic",
+      "commandes": 2,
+      "quantite": 670,
+      "ventes": "786.740"
+    },
+    {
+      "country": "West Indies",
+      "commandes": 1,
+      "quantite": 395,
+      "ventes": "536.410"
+    },
+    {
+      "country": "Saudi Arabia",
+      "commandes": 1,
+      "quantite": 80,
+      "ventes": "145.920"
+    },
+    {
+      "country": "Nigeria",
+      "commandes": 1,
+      "quantite": 102,
+      "ventes": "112.570"
+    }
+  ],
+  "top_5_par_pays": [
+    {
+      "country": "Australia",
+      "stock_code": "22492",
+      "quantite": 3060,
+      "montant": "1701.000",
+      "position_pays": 1
+    },
+    {
+      "country": "Australia",
+      "stock_code": "23084",
+      "quantite": 1884,
+      "montant": "3375.840",
+      "position_pays": 2
+    },
+    {
+      "country": "Australia",
+      "stock_code": "21915",
+      "quantite": 1728,
+      "montant": "1840.800",
+      "position_pays": 3
+    },
+    {
+      "country": "Australia",
+      "stock_code": "21731",
+      "quantite": 1668,
+      "montant": "2464.200",
+      "position_pays": 4
+    },
+    {
+      "country": "Australia",
+      "stock_code": "22969",
+      "quantite": 1368,
+      "montant": "1772.400",
+      "position_pays": 5
+    },
+    {
+      "country": "Austria",
+      "stock_code": "21918",
+      "quantite": 288,
+      "montant": "103.680",
+      "position_pays": 1
+    },
+    {
+      "country": "Austria",
+      "stock_code": "22546",
+      "quantite": 240,
+      "montant": "86.400",
+      "position_pays": 2
+    },
+    {
+      "country": "Austria",
+      "stock_code": "22582",
+      "quantite": 144,
+      "montant": "302.400",
+      "position_pays": 3
+    },
+    {
+      "country": "Austria",
+      "stock_code": "22584",
+      "quantite": 144,
+      "montant": "302.400",
+      "position_pays": 4
+    },
+    {
+      "country": "Austria",
+      "stock_code": "84879",
+      "quantite": 136,
+      "montant": "229.840",
+      "position_pays": 5
+    },
+    {
+      "country": "Bahrain",
+      "stock_code": "18097C",
+      "quantite": 102,
+      "montant": "202.500",
+      "position_pays": 1
+    },
+    {
+      "country": "Bahrain",
+      "stock_code": "23076",
+      "quantite": 96,
+      "montant": "120.000",
+      "position_pays": 2
+    },
+    {
+      "country": "Bahrain",
+      "stock_code": "22422",
+      "quantite": 60,
+      "montant": "39.000",
+      "position_pays": 3
+    },
+    {
+      "country": "Bahrain",
+      "stock_code": "23077",
+      "quantite": 60,
+      "montant": "75.000",
+      "position_pays": 4
+    },
+    {
+      "country": "Bahrain",
+      "stock_code": "72802B",
+      "quantite": 60,
+      "montant": "231.240",
+      "position_pays": 5
+    },
+    {
+      "country": "Belgium",
+      "stock_code": "21212",
+      "quantite": 696,
+      "montant": "367.200",
+      "position_pays": 1
+    },
+    {
+      "country": "Belgium",
+      "stock_code": "22630",
+      "quantite": 572,
+      "montant": "1077.000",
+      "position_pays": 2
+    },
+    {
+      "country": "Belgium",
+      "stock_code": "22629",
+      "quantite": 560,
+      "montant": "1053.600",
+      "position_pays": 3
+    },
+    {
+      "country": "Belgium",
+      "stock_code": "22492",
+      "quantite": 540,
+      "montant": "351.000",
+      "position_pays": 4
+    },
+    {
+      "country": "Belgium",
+      "stock_code": "21976",
+      "quantite": 528,
+      "montant": "290.400",
+      "position_pays": 5
+    },
+    {
+      "country": "Bermuda",
+      "stock_code": "84568",
+      "quantite": 1152,
+      "montant": "241.920",
+      "position_pays": 1
+    },
+    {
+      "country": "Bermuda",
+      "stock_code": "84598",
+      "quantite": 1152,
+      "montant": "241.920",
+      "position_pays": 2
+    },
+    {
+      "country": "Bermuda",
+      "stock_code": "16156S",
+      "quantite": 50,
+      "montant": "21.000",
+      "position_pays": 3
+    },
+    {
+      "country": "Bermuda",
+      "stock_code": "21495",
+      "quantite": 50,
+      "montant": "21.000",
+      "position_pays": 4
+    },
+    {
+      "country": "Bermuda",
+      "stock_code": "21500",
+      "quantite": 50,
+      "montant": "21.000",
+      "position_pays": 5
+    },
+    {
+      "country": "Brazil",
+      "stock_code": "17084P",
+      "quantite": 25,
+      "montant": "5.250",
+      "position_pays": 1
+    },
+    {
+      "country": "Brazil",
+      "stock_code": "22630",
+      "quantite": 25,
+      "montant": "48.750",
+      "position_pays": 2
+    },
+    {
+      "country": "Brazil",
+      "stock_code": "21430",
+      "quantite": 24,
+      "montant": "81.360",
+      "position_pays": 3
+    },
+    {
+      "country": "Brazil",
+      "stock_code": "22697",
+      "quantite": 24,
+      "montant": "61.200",
+      "position_pays": 4
+    },
+    {
+      "country": "Brazil",
+      "stock_code": "22698",
+      "quantite": 24,
+      "montant": "61.200",
+      "position_pays": 5
+    },
+    {
+      "country": "Canada",
+      "stock_code": "37370",
+      "quantite": 504,
+      "montant": "534.240",
+      "position_pays": 1
+    },
+    {
+      "country": "Canada",
+      "stock_code": "84077",
+      "quantite": 288,
+      "montant": "60.480",
+      "position_pays": 2
+    },
+    {
+      "country": "Canada",
+      "stock_code": "20727",
+      "quantite": 50,
+      "montant": "82.500",
+      "position_pays": 3
+    },
+    {
+      "country": "Canada",
+      "stock_code": "21871",
+      "quantite": 48,
+      "montant": "60.000",
+      "position_pays": 4
+    },
+    {
+      "country": "Canada",
+      "stock_code": "21975",
+      "quantite": 48,
+      "montant": "26.400",
+      "position_pays": 5
+    },
+    {
+      "country": "Channel Islands",
+      "stock_code": "51008",
+      "quantite": 600,
+      "montant": "1770.000",
+      "position_pays": 1
+    },
+    {
+      "country": "Channel Islands",
+      "stock_code": "85099B",
+      "quantite": 570,
+      "montant": "994.700",
+      "position_pays": 2
+    },
+    {
+      "country": "Channel Islands",
+      "stock_code": "21785",
+      "quantite": 551,
+      "montant": "358.150",
+      "position_pays": 3
+    },
+    {
+      "country": "Channel Islands",
+      "stock_code": "22386",
+      "quantite": 530,
+      "montant": "911.500",
+      "position_pays": 4
+    },
+    {
+      "country": "Channel Islands",
+      "stock_code": "85099C",
+      "quantite": 420,
+      "montant": "729.600",
+      "position_pays": 5
+    },
+    {
+      "country": "Cyprus",
+      "stock_code": "22335",
+      "quantite": 384,
+      "montant": "220.800",
+      "position_pays": 1
+    },
+    {
+      "country": "Cyprus",
+      "stock_code": "85123A",
+      "quantite": 291,
+      "montant": "781.650",
+      "position_pays": 2
+    },
+    {
+      "country": "Cyprus",
+      "stock_code": "84568",
+      "quantite": 288,
+      "montant": "60.480",
+      "position_pays": 3
+    },
+    {
+      "country": "Cyprus",
+      "stock_code": "84598",
+      "quantite": 288,
+      "montant": "60.480",
+      "position_pays": 4
+    },
+    {
+      "country": "Cyprus",
+      "stock_code": "22047",
+      "quantite": 200,
+      "montant": "68.000",
+      "position_pays": 5
+    },
+    {
+      "country": "Czech Republic",
+      "stock_code": "22578",
+      "quantite": 72,
+      "montant": "20.880",
+      "position_pays": 1
+    },
+    {
+      "country": "Czech Republic",
+      "stock_code": "22579",
+      "quantite": 72,
+      "montant": "20.880",
+      "position_pays": 2
+    },
+    {
+      "country": "Czech Republic",
+      "stock_code": "23271",
+      "quantite": 48,
+      "montant": "39.840",
+      "position_pays": 3
+    },
+    {
+      "country": "Czech Republic",
+      "stock_code": "84755",
+      "quantite": 48,
+      "montant": "31.200",
+      "position_pays": 4
+    },
+    {
+      "country": "Czech Republic",
+      "stock_code": "22231",
+      "quantite": 36,
+      "montant": "52.200",
+      "position_pays": 5
+    },
+    {
+      "country": "Denmark",
+      "stock_code": "37410",
+      "quantite": 25164,
+      "montant": "2516.400",
+      "position_pays": 1
+    },
+    {
+      "country": "Denmark",
+      "stock_code": "21091",
+      "quantite": 12960,
+      "montant": "1296.000",
+      "position_pays": 2
+    },
+    {
+      "country": "Denmark",
+      "stock_code": "21099",
+      "quantite": 12960,
+      "montant": "1296.000",
+      "position_pays": 3
+    },
+    {
+      "country": "Denmark",
+      "stock_code": "21085",
+      "quantite": 12744,
+      "montant": "1274.400",
+      "position_pays": 4
+    },
+    {
+      "country": "Denmark",
+      "stock_code": "21092",
+      "quantite": 12480,
+      "montant": "1248.000",
+      "position_pays": 5
+    },
+    {
+      "country": "EIRE",
+      "stock_code": "21212",
+      "quantite": 6000,
+      "montant": "2816.400",
+      "position_pays": 1
+    },
+    {
+      "country": "EIRE",
+      "stock_code": "84991",
+      "quantite": 5556,
+      "montant": "2587.800",
+      "position_pays": 2
+    },
+    {
+      "country": "EIRE",
+      "stock_code": "21977",
+      "quantite": 4212,
+      "montant": "1973.400",
+      "position_pays": 3
+    },
+    {
+      "country": "EIRE",
+      "stock_code": "84992",
+      "quantite": 4176,
+      "montant": "1875.600",
+      "position_pays": 4
+    },
+    {
+      "country": "EIRE",
+      "stock_code": "22197",
+      "quantite": 3720,
+      "montant": "2850.000",
+      "position_pays": 5
+    },
+    {
+      "country": "European Community",
+      "stock_code": "22571",
+      "quantite": 24,
+      "montant": "20.400",
+      "position_pays": 1
+    },
+    {
+      "country": "European Community",
+      "stock_code": "22572",
+      "quantite": 24,
+      "montant": "20.400",
+      "position_pays": 2
+    },
+    {
+      "country": "European Community",
+      "stock_code": "23210",
+      "quantite": 24,
+      "montant": "30.000",
+      "position_pays": 3
+    },
+    {
+      "country": "European Community",
+      "stock_code": "23211",
+      "quantite": 24,
+      "montant": "30.000",
+      "position_pays": 4
+    },
+    {
+      "country": "European Community",
+      "stock_code": "23307",
+      "quantite": 24,
+      "montant": "13.200",
+      "position_pays": 5
+    },
+    {
+      "country": "Finland",
+      "stock_code": "84997D",
+      "quantite": 714,
+      "montant": "2618.940",
+      "position_pays": 1
+    },
+    {
+      "country": "Finland",
+      "stock_code": "84997C",
+      "quantite": 456,
+      "montant": "1772.400",
+      "position_pays": 2
+    },
+    {
+      "country": "Finland",
+      "stock_code": "84997A",
+      "quantite": 304,
+      "montant": "1189.600",
+      "position_pays": 3
+    },
+    {
+      "country": "Finland",
+      "stock_code": "21977",
+      "quantite": 264,
+      "montant": "129.600",
+      "position_pays": 4
+    },
+    {
+      "country": "Finland",
+      "stock_code": "84991",
+      "quantite": 240,
+      "montant": "116.400",
+      "position_pays": 5
+    },
+    {
+      "country": "France",
+      "stock_code": "21088",
+      "quantite": 7176,
+      "montant": "590.400",
+      "position_pays": 1
+    },
+    {
+      "country": "France",
+      "stock_code": "21096",
+      "quantite": 7044,
+      "montant": "936.120",
+      "position_pays": 2
+    },
+    {
+      "country": "France",
+      "stock_code": "16047",
+      "quantite": 5196,
+      "montant": "424.920",
+      "position_pays": 3
+    },
+    {
+      "country": "France",
+      "stock_code": "37340",
+      "quantite": 4992,
+      "montant": "499.200",
+      "position_pays": 4
+    },
+    {
+      "country": "France",
+      "stock_code": "85110",
+      "quantite": 4752,
+      "montant": "332.640",
+      "position_pays": 5
+    },
+    {
+      "country": "Germany",
+      "stock_code": "22326",
+      "quantite": 2698,
+      "montant": "7690.300",
+      "position_pays": 1
+    },
+    {
+      "country": "Germany",
+      "stock_code": "20719",
+      "quantite": 2570,
+      "montant": "2132.500",
+      "position_pays": 2
+    },
+    {
+      "country": "Germany",
+      "stock_code": "21212",
+      "quantite": 2202,
+      "montant": "1195.500",
+      "position_pays": 3
+    },
+    {
+      "country": "Germany",
+      "stock_code": "15036",
+      "quantite": 2100,
+      "montant": "1486.920",
+      "position_pays": 4
+    },
+    {
+      "country": "Germany",
+      "stock_code": "21731",
+      "quantite": 1796,
+      "montant": "2963.400",
+      "position_pays": 5
+    },
+    {
+      "country": "Greece",
+      "stock_code": "85123A",
+      "quantite": 160,
+      "montant": "408.000",
+      "position_pays": 1
+    },
+    {
+      "country": "Greece",
+      "stock_code": "22297",
+      "quantite": 120,
+      "montant": "150.000",
+      "position_pays": 2
+    },
+    {
+      "country": "Greece",
+      "stock_code": "21615",
+      "quantite": 96,
+      "montant": "216.000",
+      "position_pays": 3
+    },
+    {
+      "country": "Greece",
+      "stock_code": "21616",
+      "quantite": 96,
+      "montant": "216.000",
+      "position_pays": 4
+    },
+    {
+      "country": "Greece",
+      "stock_code": "22154",
+      "quantite": 96,
+      "montant": "40.320",
+      "position_pays": 5
+    },
+    {
+      "country": "Hong Kong",
+      "stock_code": "22326",
+      "quantite": 204,
+      "montant": "525.000",
+      "position_pays": 1
+    },
+    {
+      "country": "Hong Kong",
+      "stock_code": "20675",
+      "quantite": 192,
+      "montant": "226.320",
+      "position_pays": 2
+    },
+    {
+      "country": "Hong Kong",
+      "stock_code": "20676",
+      "quantite": 192,
+      "montant": "226.320",
+      "position_pays": 3
+    },
+    {
+      "country": "Hong Kong",
+      "stock_code": "20677",
+      "quantite": 192,
+      "montant": "226.320",
+      "position_pays": 4
+    },
+    {
+      "country": "Hong Kong",
+      "stock_code": "84997D",
+      "quantite": 192,
+      "montant": "732.480",
+      "position_pays": 5
+    },
+    {
+      "country": "Iceland",
+      "stock_code": "23076",
+      "quantite": 240,
+      "montant": "249.600",
+      "position_pays": 1
+    },
+    {
+      "country": "Iceland",
+      "stock_code": "84558A",
+      "quantite": 132,
+      "montant": "389.400",
+      "position_pays": 2
+    },
+    {
+      "country": "Iceland",
+      "stock_code": "22492",
+      "quantite": 108,
+      "montant": "70.200",
+      "position_pays": 3
+    },
+    {
+      "country": "Iceland",
+      "stock_code": "84991",
+      "quantite": 96,
+      "montant": "52.800",
+      "position_pays": 4
+    },
+    {
+      "country": "Iceland",
+      "stock_code": "84992",
+      "quantite": 96,
+      "montant": "52.800",
+      "position_pays": 5
+    },
+    {
+      "country": "Israel",
+      "stock_code": "20719",
+      "quantite": 130,
+      "montant": "97.500",
+      "position_pays": 1
+    },
+    {
+      "country": "Israel",
+      "stock_code": "20724",
+      "quantite": 120,
+      "montant": "89.000",
+      "position_pays": 2
+    },
+    {
+      "country": "Israel",
+      "stock_code": "22326",
+      "quantite": 108,
+      "montant": "280.200",
+      "position_pays": 3
+    },
+    {
+      "country": "Israel",
+      "stock_code": "21669",
+      "quantite": 96,
+      "montant": "101.760",
+      "position_pays": 4
+    },
+    {
+      "country": "Israel",
+      "stock_code": "22399",
+      "quantite": 72,
+      "montant": "90.000",
+      "position_pays": 5
+    },
+    {
+      "country": "Italy",
+      "stock_code": "51014A",
+      "quantite": 432,
+      "montant": "300.960",
+      "position_pays": 1
+    },
+    {
+      "country": "Italy",
+      "stock_code": "10002",
+      "quantite": 360,
+      "montant": "267.000",
+      "position_pays": 2
+    },
+    {
+      "country": "Italy",
+      "stock_code": "51014C",
+      "quantite": 264,
+      "montant": "180.240",
+      "position_pays": 3
+    },
+    {
+      "country": "Italy",
+      "stock_code": "22197",
+      "quantite": 225,
+      "montant": "178.250",
+      "position_pays": 4
+    },
+    {
+      "country": "Italy",
+      "stock_code": "21700",
+      "quantite": 204,
+      "montant": "173.400",
+      "position_pays": 5
+    },
+    {
+      "country": "Japan",
+      "stock_code": "23084",
+      "quantite": 3408,
+      "montant": "6100.320",
+      "position_pays": 1
+    },
+    {
+      "country": "Japan",
+      "stock_code": "22328",
+      "quantite": 1503,
+      "montant": "3838.650",
+      "position_pays": 2
+    },
+    {
+      "country": "Japan",
+      "stock_code": "22489",
+      "quantite": 1489,
+      "montant": "547.620",
+      "position_pays": 3
+    },
+    {
+      "country": "Japan",
+      "stock_code": "21918",
+      "quantite": 864,
+      "montant": "311.040",
+      "position_pays": 4
+    },
+    {
+      "country": "Japan",
+      "stock_code": "22491",
+      "quantite": 864,
+      "montant": "622.080",
+      "position_pays": 5
+    },
+    {
+      "country": "Korea",
+      "stock_code": "21201",
+      "quantite": 48,
+      "montant": "100.800",
+      "position_pays": 1
+    },
+    {
+      "country": "Korea",
+      "stock_code": "85118",
+      "quantite": 48,
+      "montant": "18.240",
+      "position_pays": 2
+    },
+    {
+      "country": "Korea",
+      "stock_code": "85175",
+      "quantite": 48,
+      "montant": "20.160",
+      "position_pays": 3
+    },
+    {
+      "country": "Korea",
+      "stock_code": "22492",
+      "quantite": 36,
+      "montant": "23.400",
+      "position_pays": 4
+    },
+    {
+      "country": "Korea",
+      "stock_code": "20668",
+      "quantite": 24,
+      "montant": "2.880",
+      "position_pays": 5
+    },
+    {
+      "country": "Lebanon",
+      "stock_code": "84929",
+      "quantite": 24,
+      "montant": "13.200",
+      "position_pays": 1
+    },
+    {
+      "country": "Lebanon",
+      "stock_code": "47566",
+      "quantite": 15,
+      "montant": "69.750",
+      "position_pays": 2
+    },
+    {
+      "country": "Lebanon",
+      "stock_code": "21165",
+      "quantite": 12,
+      "montant": "20.280",
+      "position_pays": 3
+    },
+    {
+      "country": "Lebanon",
+      "stock_code": "21260",
+      "quantite": 12,
+      "montant": "39.000",
+      "position_pays": 4
+    },
+    {
+      "country": "Lebanon",
+      "stock_code": "21272",
+      "quantite": 12,
+      "montant": "15.000",
+      "position_pays": 5
+    },
+    {
+      "country": "Lithuania",
+      "stock_code": "22306",
+      "quantite": 72,
+      "montant": "118.800",
+      "position_pays": 1
+    },
+    {
+      "country": "Lithuania",
+      "stock_code": "22307",
+      "quantite": 72,
+      "montant": "118.800",
+      "position_pays": 2
+    },
+    {
+      "country": "Lithuania",
+      "stock_code": "21914",
+      "quantite": 60,
+      "montant": "75.000",
+      "position_pays": 3
+    },
+    {
+      "country": "Lithuania",
+      "stock_code": "22271",
+      "quantite": 60,
+      "montant": "157.800",
+      "position_pays": 4
+    },
+    {
+      "country": "Lithuania",
+      "stock_code": "85114B",
+      "quantite": 60,
+      "montant": "99.000",
+      "position_pays": 5
+    },
+    {
+      "country": "Malta",
+      "stock_code": "72741",
+      "quantite": 153,
+      "montant": "207.450",
+      "position_pays": 1
+    },
+    {
+      "country": "Malta",
+      "stock_code": "85178",
+      "quantite": 144,
+      "montant": "122.400",
+      "position_pays": 2
+    },
+    {
+      "country": "Malta",
+      "stock_code": "21790",
+      "quantite": 72,
+      "montant": "51.840",
+      "position_pays": 3
+    },
+    {
+      "country": "Malta",
+      "stock_code": "22065",
+      "quantite": 60,
+      "montant": "36.120",
+      "position_pays": 4
+    },
+    {
+      "country": "Malta",
+      "stock_code": "22307",
+      "quantite": 30,
+      "montant": "37.140",
+      "position_pays": 5
+    },
+    {
+      "country": "Netherlands",
+      "stock_code": "35961",
+      "quantite": 6697,
+      "montant": "4868.770",
+      "position_pays": 1
+    },
+    {
+      "country": "Netherlands",
+      "stock_code": "22630",
+      "quantite": 6522,
+      "montant": "10797.900",
+      "position_pays": 2
+    },
+    {
+      "country": "Netherlands",
+      "stock_code": "22629",
+      "quantite": 6460,
+      "montant": "10696.200",
+      "position_pays": 3
+    },
+    {
+      "country": "Netherlands",
+      "stock_code": "21731",
+      "quantite": 6154,
+      "montant": "8973.300",
+      "position_pays": 4
+    },
+    {
+      "country": "Netherlands",
+      "stock_code": "21212",
+      "quantite": 6096,
+      "montant": "2572.800",
+      "position_pays": 5
+    },
+    {
+      "country": "Nigeria",
+      "stock_code": "16156S",
+      "quantite": 25,
+      "montant": "10.500",
+      "position_pays": 1
+    },
+    {
+      "country": "Nigeria",
+      "stock_code": "22047",
+      "quantite": 25,
+      "montant": "10.500",
+      "position_pays": 2
+    },
+    {
+      "country": "Nigeria",
+      "stock_code": "84991",
+      "quantite": 24,
+      "montant": "13.200",
+      "position_pays": 3
+    },
+    {
+      "country": "Nigeria",
+      "stock_code": "22582",
+      "quantite": 2,
+      "montant": "5.100",
+      "position_pays": 4
+    },
+    {
+      "country": "Nigeria",
+      "stock_code": "22584",
+      "quantite": 2,
+      "montant": "5.100",
+      "position_pays": 5
+    },
+    {
+      "country": "Norway",
+      "stock_code": "16008",
+      "quantite": 576,
+      "montant": "69.120",
+      "position_pays": 1
+    },
+    {
+      "country": "Norway",
+      "stock_code": "22693",
+      "quantite": 504,
+      "montant": "538.800",
+      "position_pays": 2
+    },
+    {
+      "country": "Norway",
+      "stock_code": "22197",
+      "quantite": 492,
+      "montant": "379.200",
+      "position_pays": 3
+    },
+    {
+      "country": "Norway",
+      "stock_code": "72232",
+      "quantite": 384,
+      "montant": "72.960",
+      "position_pays": 4
+    },
+    {
+      "country": "Norway",
+      "stock_code": "84050",
+      "quantite": 302,
+      "montant": "411.900",
+      "position_pays": 5
+    },
+    {
+      "country": "Poland",
+      "stock_code": "21232",
+      "quantite": 264,
+      "montant": "316.320",
+      "position_pays": 1
+    },
+    {
+      "country": "Poland",
+      "stock_code": "37448",
+      "quantite": 180,
+      "montant": "245.160",
+      "position_pays": 2
+    },
+    {
+      "country": "Poland",
+      "stock_code": "22059",
+      "quantite": 144,
+      "montant": "203.040",
+      "position_pays": 3
+    },
+    {
+      "country": "Poland",
+      "stock_code": "16016",
+      "quantite": 120,
+      "montant": "102.000",
+      "position_pays": 4
+    },
+    {
+      "country": "Poland",
+      "stock_code": "22961",
+      "quantite": 108,
+      "montant": "156.600",
+      "position_pays": 5
+    },
+    {
+      "country": "Portugal",
+      "stock_code": "20725",
+      "quantite": 475,
+      "montant": "763.750",
+      "position_pays": 1
+    },
+    {
+      "country": "Portugal",
+      "stock_code": "22411",
+      "quantite": 330,
+      "montant": "660.400",
+      "position_pays": 2
+    },
+    {
+      "country": "Portugal",
+      "stock_code": "20728",
+      "quantite": 311,
+      "montant": "513.150",
+      "position_pays": 3
+    },
+    {
+      "country": "Portugal",
+      "stock_code": "20724",
+      "quantite": 304,
+      "montant": "258.400",
+      "position_pays": 4
+    },
+    {
+      "country": "Portugal",
+      "stock_code": "22383",
+      "quantite": 303,
+      "montant": "499.950",
+      "position_pays": 5
+    },
+    {
+      "country": "RSA",
+      "stock_code": "21243",
+      "quantite": 112,
+      "montant": "166.240",
+      "position_pays": 1
+    },
+    {
+      "country": "RSA",
+      "stock_code": "20677",
+      "quantite": 104,
+      "montant": "116.320",
+      "position_pays": 2
+    },
+    {
+      "country": "RSA",
+      "stock_code": "21239",
+      "quantite": 104,
+      "montant": "75.920",
+      "position_pays": 3
+    },
+    {
+      "country": "RSA",
+      "stock_code": "21240",
+      "quantite": 88,
+      "montant": "74.800",
+      "position_pays": 4
+    },
+    {
+      "country": "RSA",
+      "stock_code": "21244",
+      "quantite": 88,
+      "montant": "148.720",
+      "position_pays": 5
+    },
+    {
+      "country": "Saudi Arabia",
+      "stock_code": "22553",
+      "quantite": 12,
+      "montant": "19.800",
+      "position_pays": 1
+    },
+    {
+      "country": "Saudi Arabia",
+      "stock_code": "22555",
+      "quantite": 12,
+      "montant": "19.800",
+      "position_pays": 2
+    },
+    {
+      "country": "Saudi Arabia",
+      "stock_code": "22556",
+      "quantite": 12,
+      "montant": "19.800",
+      "position_pays": 3
+    },
+    {
+      "country": "Saudi Arabia",
+      "stock_code": "22915",
+      "quantite": 12,
+      "montant": "5.040",
+      "position_pays": 4
+    },
+    {
+      "country": "Saudi Arabia",
+      "stock_code": "22969",
+      "quantite": 12,
+      "montant": "17.400",
+      "position_pays": 5
+    },
+    {
+      "country": "Singapore",
+      "stock_code": "22339",
+      "quantite": 384,
+      "montant": "176.640",
+      "position_pays": 1
+    },
+    {
+      "country": "Singapore",
+      "stock_code": "22197",
+      "quantite": 312,
+      "montant": "226.200",
+      "position_pays": 2
+    },
+    {
+      "country": "Singapore",
+      "stock_code": "22343",
+      "quantite": 240,
+      "montant": "160.560",
+      "position_pays": 3
+    },
+    {
+      "country": "Singapore",
+      "stock_code": "21519",
+      "quantite": 156,
+      "montant": "56.880",
+      "position_pays": 4
+    },
+    {
+      "country": "Singapore",
+      "stock_code": "85123A",
+      "quantite": 146,
+      "montant": "379.500",
+      "position_pays": 5
+    },
+    {
+      "country": "Spain",
+      "stock_code": "22670",
+      "quantite": 1788,
+      "montant": "2016.120",
+      "position_pays": 1
+    },
+    {
+      "country": "Spain",
+      "stock_code": "84997D",
+      "quantite": 1737,
+      "montant": "6154.470",
+      "position_pays": 2
+    },
+    {
+      "country": "Spain",
+      "stock_code": "22341",
+      "quantite": 1728,
+      "montant": "2620.800",
+      "position_pays": 3
+    },
+    {
+      "country": "Spain",
+      "stock_code": "84997C",
+      "quantite": 1661,
+      "montant": "5867.870",
+      "position_pays": 4
+    },
+    {
+      "country": "Spain",
+      "stock_code": "84879",
+      "quantite": 1009,
+      "montant": "1628.410",
+      "position_pays": 5
+    },
+    {
+      "country": "Sweden",
+      "stock_code": "16033",
+      "quantite": 5760,
+      "montant": "518.400",
+      "position_pays": 1
+    },
+    {
+      "country": "Sweden",
+      "stock_code": "84077",
+      "quantite": 4368,
+      "montant": "1105.440",
+      "position_pays": 2
+    },
+    {
+      "country": "Sweden",
+      "stock_code": "22492",
+      "quantite": 4248,
+      "montant": "2761.200",
+      "position_pays": 3
+    },
+    {
+      "country": "Sweden",
+      "stock_code": "84991",
+      "quantite": 3024,
+      "montant": "1398.000",
+      "position_pays": 4
+    },
+    {
+      "country": "Sweden",
+      "stock_code": "21212",
+      "quantite": 2784,
+      "montant": "1437.600",
+      "position_pays": 5
+    },
+    {
+      "country": "Switzerland",
+      "stock_code": "22554",
+      "quantite": 879,
+      "montant": "1354.350",
+      "position_pays": 1
+    },
+    {
+      "country": "Switzerland",
+      "stock_code": "22326",
+      "quantite": 732,
+      "montant": "1986.600",
+      "position_pays": 2
+    },
+    {
+      "country": "Switzerland",
+      "stock_code": "22551",
+      "quantite": 672,
+      "montant": "1051.200",
+      "position_pays": 3
+    },
+    {
+      "country": "Switzerland",
+      "stock_code": "21212",
+      "quantite": 624,
+      "montant": "312.000",
+      "position_pays": 4
+    },
+    {
+      "country": "Switzerland",
+      "stock_code": "84568",
+      "quantite": 576,
+      "montant": "120.960",
+      "position_pays": 5
+    },
+    {
+      "country": "Thailand",
+      "stock_code": "85017A",
+      "quantite": 288,
+      "montant": "120.960",
+      "position_pays": 1
+    },
+    {
+      "country": "Thailand",
+      "stock_code": "85017B",
+      "quantite": 288,
+      "montant": "120.960",
+      "position_pays": 2
+    },
+    {
+      "country": "Thailand",
+      "stock_code": "85017C",
+      "quantite": 288,
+      "montant": "120.960",
+      "position_pays": 3
+    },
+    {
+      "country": "Thailand",
+      "stock_code": "21700",
+      "quantite": 240,
+      "montant": "172.800",
+      "position_pays": 4
+    },
+    {
+      "country": "Thailand",
+      "stock_code": "85216",
+      "quantite": 240,
+      "montant": "127.200",
+      "position_pays": 5
+    },
+    {
+      "country": "USA",
+      "stock_code": "21355",
+      "quantite": 408,
+      "montant": "452.400",
+      "position_pays": 1
+    },
+    {
+      "country": "USA",
+      "stock_code": "21122",
+      "quantite": 152,
+      "montant": "190.000",
+      "position_pays": 2
+    },
+    {
+      "country": "USA",
+      "stock_code": "21124",
+      "quantite": 150,
+      "montant": "187.500",
+      "position_pays": 3
+    },
+    {
+      "country": "USA",
+      "stock_code": "21212",
+      "quantite": 144,
+      "montant": "79.200",
+      "position_pays": 4
+    },
+    {
+      "country": "USA",
+      "stock_code": "21121",
+      "quantite": 120,
+      "montant": "150.000",
+      "position_pays": 5
+    },
+    {
+      "country": "United Arab Emirates",
+      "stock_code": "84568",
+      "quantite": 288,
+      "montant": "60.480",
+      "position_pays": 1
+    },
+    {
+      "country": "United Arab Emirates",
+      "stock_code": "84598",
+      "quantite": 288,
+      "montant": "60.480",
+      "position_pays": 2
+    },
+    {
+      "country": "United Arab Emirates",
+      "stock_code": "21700",
+      "quantite": 192,
+      "montant": "163.200",
+      "position_pays": 3
+    },
+    {
+      "country": "United Arab Emirates",
+      "stock_code": "21985",
+      "quantite": 192,
+      "montant": "55.680",
+      "position_pays": 4
+    },
+    {
+      "country": "United Arab Emirates",
+      "stock_code": "85215",
+      "quantite": 168,
+      "montant": "109.200",
+      "position_pays": 5
+    },
+    {
+      "country": "United Kingdom",
+      "stock_code": "84077",
+      "quantite": 97354,
+      "montant": "22193.640",
+      "position_pays": 1
+    },
+    {
+      "country": "United Kingdom",
+      "stock_code": "85099B",
+      "quantite": 88013,
+      "montant": "166194.920",
+      "position_pays": 2
+    },
+    {
+      "country": "United Kingdom",
+      "stock_code": "85123A",
+      "quantite": 87045,
+      "montant": "240975.230",
+      "position_pays": 3
+    },
+    {
+      "country": "United Kingdom",
+      "stock_code": "22197",
+      "quantite": 82472,
+      "montant": "74800.250",
+      "position_pays": 4
+    },
+    {
+      "country": "United Kingdom",
+      "stock_code": "23843",
+      "quantite": 80995,
+      "montant": "168469.600",
+      "position_pays": 5
+    },
+    {
+      "country": "Unspecified",
+      "stock_code": "84991",
+      "quantite": 146,
+      "montant": "80.300",
+      "position_pays": 1
+    },
+    {
+      "country": "Unspecified",
+      "stock_code": "16033",
+      "quantite": 120,
+      "montant": "14.400",
+      "position_pays": 2
+    },
+    {
+      "country": "Unspecified",
+      "stock_code": "84077",
+      "quantite": 96,
+      "montant": "27.840",
+      "position_pays": 3
+    },
+    {
+      "country": "Unspecified",
+      "stock_code": "21108",
+      "quantite": 82,
+      "montant": "209.100",
+      "position_pays": 4
+    },
+    {
+      "country": "Unspecified",
+      "stock_code": "21977",
+      "quantite": 74,
+      "montant": "40.700",
+      "position_pays": 5
+    },
+    {
+      "country": "West Indies",
+      "stock_code": "17003",
+      "quantite": 36,
+      "montant": "7.560",
+      "position_pays": 1
+    },
+    {
+      "country": "West Indies",
+      "stock_code": "17084J",
+      "quantite": 25,
+      "montant": "5.250",
+      "position_pays": 2
+    },
+    {
+      "country": "West Indies",
+      "stock_code": "17096",
+      "quantite": 24,
+      "montant": "5.040",
+      "position_pays": 3
+    },
+    {
+      "country": "West Indies",
+      "stock_code": "20886",
+      "quantite": 24,
+      "montant": "46.800",
+      "position_pays": 4
+    },
+    {
+      "country": "West Indies",
+      "stock_code": "22444",
+      "quantite": 24,
+      "montant": "30.000",
+      "position_pays": 5
+    }
+  ],
+  "clients_actifs": [
+    {
+      "customer_id": "14911",
+      "commandes": 373,
+      "ventes": "272252.790",
+      "panier": "729.900",
+      "produits": 2546,
+      "dernier_achat": "2011-12-08"
+    },
+    {
+      "customer_id": "12748",
+      "commandes": 322,
+      "ventes": "49176.740",
+      "panier": "152.723",
+      "produits": 2283,
+      "dernier_achat": "2011-12-09"
+    },
+    {
+      "customer_id": "17841",
+      "commandes": 211,
+      "ventes": "68519.950",
+      "panier": "324.739",
+      "produits": 2115,
+      "dernier_achat": "2011-12-08"
+    },
+    {
+      "customer_id": "15311",
+      "commandes": 207,
+      "ventes": "114671.420",
+      "panier": "553.968",
+      "produits": 863,
+      "dernier_achat": "2011-12-09"
+    },
+    {
+      "customer_id": "13089",
+      "commandes": 203,
+      "ventes": "113416.910",
+      "panier": "558.704",
+      "produits": 857,
+      "dernier_achat": "2011-12-07"
+    },
+    {
+      "customer_id": "14606",
+      "commandes": 184,
+      "ventes": "29648.750",
+      "panier": "161.135",
+      "produits": 1259,
+      "dernier_achat": "2011-12-08"
+    },
+    {
+      "customer_id": "17850",
+      "commandes": 155,
+      "ventes": "51208.870",
+      "panier": "330.380",
+      "produits": 100,
+      "dernier_achat": "2010-12-02"
+    },
+    {
+      "customer_id": "18102",
+      "commandes": 145,
+      "ventes": "580987.040",
+      "panier": "4006.807",
+      "produits": 382,
+      "dernier_achat": "2011-12-09"
+    },
+    {
+      "customer_id": "14646",
+      "commandes": 145,
+      "ventes": "526751.520",
+      "panier": "3632.769",
+      "produits": 960,
+      "dernier_achat": "2011-12-08"
+    },
+    {
+      "customer_id": "14156",
+      "commandes": 144,
+      "ventes": "303069.880",
+      "panier": "2104.652",
+      "produits": 1443,
+      "dernier_achat": "2011-11-30"
+    }
+  ],
+  "audit": [
+    {
+      "erreurs_clients": 0,
+      "erreurs_produits": 0,
+      "inconnus": 0,
+      "hors_retours": 0,
+      "hors_autres": 0
+    }
+  ],
+  "comparaison_rdd": {
+    "brut": {
+      "lignes": 1067371,
+      "montant_signe": "19287250.568",
+      "quantite_signee": 10608492
+    },
+    "lignes_retirees": 34335,
+    "montant_retire": "431716.870"
+  }
+}

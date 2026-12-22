@@ -1,0 +1,123 @@
+{
+  "mode": "verify",
+  "tables": {
+    "customers": {
+      "source": {
+        "lignes": 5942,
+        "cles": 5942,
+        "invalides": 0
+      },
+      "action": "verifier",
+      "ecriture_s": 0,
+      "lecture_s": 0.3529,
+      "mysql": {
+        "lignes": 5942,
+        "cles": 5942,
+        "invalides": 0
+      }
+    },
+    "products": {
+      "source": {
+        "lignes": 5131,
+        "cles": 5131,
+        "invalides": 0
+      },
+      "action": "verifier",
+      "ecriture_s": 0,
+      "lecture_s": 0.1518,
+      "mysql": {
+        "lignes": 5131,
+        "cles": 5131,
+        "invalides": 0
+      }
+    },
+    "sales_summary": {
+      "source": {
+        "lignes": 1,
+        "cles": 1,
+        "invalides": 0,
+        "ventes": "19643778.307",
+        "retours_signes": "-1462028.110",
+        "net_commercial": "18181750.197",
+        "panier_moyen": "497.109",
+        "anonymes": "2575195.570"
+      },
+      "action": "verifier",
+      "ecriture_s": 0,
+      "lecture_s": 0.1229,
+      "mysql": {
+        "lignes": 1,
+        "cles": 1,
+        "invalides": 0,
+        "ventes": "19643778.307",
+        "retours_signes": "-1462028.110",
+        "net_commercial": "18181750.197",
+        "panier_moyen": "497.109",
+        "anonymes": "2575195.570"
+      }
+    },
+    "monthly_sales": {
+      "source": {
+        "lignes": 25,
+        "cles": 25,
+        "invalides": 0,
+        "ventes": "19643778.307",
+        "precedent": "19029287.387",
+        "variation": "-183410.240"
+      },
+      "action": "verifier",
+      "ecriture_s": 0,
+      "lecture_s": 0.167,
+      "mysql": {
+        "lignes": 25,
+        "cles": 25,
+        "invalides": 0,
+        "ventes": "19643778.307",
+        "precedent": "19029287.387",
+        "variation": "-183410.240"
+      }
+    },
+    "country_sales": {
+      "source": {
+        "lignes": 43,
+        "cles": 43,
+        "invalides": 0,
+        "ventes": "19643778.307"
+      },
+      "action": "verifier",
+      "ecriture_s": 0,
+      "lecture_s": 0.1171,
+      "mysql": {
+        "lignes": 43,
+        "cles": 43,
+        "invalides": 0,
+        "ventes": "19643778.307"
+      }
+    },
+    "product_sales": {
+      "source": {
+        "lignes": 4724,
+        "cles": 4724,
+        "invalides": 0,
+        "montant": "19643778.307"
+      },
+      "action": "verifier",
+      "ecriture_s": 0,
+      "lecture_s": 0.1485,
+      "mysql": {
+        "lignes": 4724,
+        "cles": 4724,
+        "invalides": 0,
+        "montant": "19643778.307"
+      }
+    }
+  },
+  "spark": "4.2.0",
+  "avertissement": "Décembre 2011 incomplet, données jusqu’au 9 inclus.",
+  "jointure_produits": {
+    "produits": 4724,
+    "references_trouvees": 4724,
+    "ventes": "19643778.307",
+    "quantite": 11188060
+  }
+}

@@ -6459,23 +6459,19 @@
     "protocole": "Même parcours de comptage et de somme sur les RDDs en cache. Le coût du shuffle et de la mise en cache est mesuré séparément. Le lecteur CSV initial reste à une seule partition."
   },
   "temps_secondes": {
-    "verification_classeur": 30.39,
-    "lecture_validation_et_cache": 26.415,
-    "calcul_sur_une_partition": 4.748,
-    "repartitionnement_et_cache": 16.173,
-    "calcul_sur_deux_partitions": 5.105,
-    "statistiques_et_actions": 31.447,
-    "filtres_et_valeurs_distinctes": 45.031,
-    "union_et_clients_par_periode": 90.548,
-    "agregations_cle_valeur": 30.11,
-    "word_count": 7.661,
-    "analyse_totale": 290.409
+    "verification_classeur": 15.485,
+    "lecture_validation_et_cache": 17.022,
+    "calcul_sur_une_partition": 4.196,
+    "repartitionnement_et_cache": 12.381,
+    "calcul_sur_deux_partitions": 3.23,
+    "statistiques_et_actions": 21.822,
+    "filtres_et_valeurs_distinctes": 35.681,
+    "union_et_clients_par_periode": 65.146,
+    "agregations_cle_valeur": 25.069,
+    "word_count": 6.994,
+    "analyse_totale": 208.604
   },
-  "anomalies_techniques": [
-    "PySpark a signale l'absence de psutil pendant les shuffles.",
-    "PySpark a emis un avertissement interne de compatibilite avec pandas >= 3.0.0.",
-    "Apres l'enregistrement du rapport, le nettoyage de la passerelle Java sous Windows a affiche Access denied. Code de sortie du script : 0."
-  ],
+  "anomalies_techniques": [],
   "notes": [
     "Les montants signés sont des sommes brutes de quantité × prix, avant validation des règles de nettoyage.",
     "Les montants Decimal sont représentés par des chaînes dans le JSON. Les agrégats par pays sont arrondis au centime pour la présentation."

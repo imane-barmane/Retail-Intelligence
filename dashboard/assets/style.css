@@ -1,0 +1,59 @@
+.stApp {
+    background-color: #F4F7FB;
+}
+
+.block-container {
+    max-width: 1600px;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #0F172A;
+}
+
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2 {
+    color: #FFFFFF;
+}
+
+[data-testid="stMetric"] {
+    background: #FFFFFF;
+    padding: 22px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+}
+
+[data-testid="stMetricValue"] {
+    color: #0F172A;
+    font-weight: 700;
+}
+
+[data-testid="stPlotlyChart"] {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.stButton > button {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+h1, h2, h3 {
+    color: #0F172A;
+    letter-spacing: -0.5px;
+}
+
+footer {
+    visibility: hidden;
+}

@@ -69,3 +69,7 @@ Thumbs.db
 /data/analytics/**/*.crc
 machine_learning/resultats/**/*.crc
 machine_learning/resultats/**/_SUCCESS
+
+# Flux simulé : entrées et sorties régénérables, seul l'échantillon est partagé
+/data/streaming/input/
+/data/streaming/output/

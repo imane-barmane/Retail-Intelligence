@@ -159,11 +159,12 @@ def reset(output, checkpoint):
             shutil.rmtree(folder)
 
 
-def start_stream(spark, source=INPUT, output=OUTPUT, checkpoint=CHECKPOINT, once=False):
+def start_stream(spark, source=INPUT, output=OUTPUT, checkpoint=CHECKPOINT, once=False,
+                 trigger_interval=2):
     """Démarre la requête, ou la reprend après le dernier lot validé."""
     check_state(output, checkpoint)
     source.mkdir(parents=True, exist_ok=True)
-    trigger = {"availableNow": True} if once else {"processingTime": "5 seconds"}
+    trigger = {"availableNow": True} if once else {"processingTime": f"{trigger_interval} seconds"}
     return (clean(read_events(spark, source)).writeStream
             .foreachBatch(lambda rows, batch_id: process_batch(rows, batch_id, output))
             .option("checkpointLocation", checkpoint.as_posix())
@@ -194,7 +195,11 @@ def main():
                         help="traite les fichiers présents puis s'arrête")
     parser.add_argument("--reset", action="store_true",
                         help="supprime la sortie et le checkpoint avant de commencer")
+    parser.add_argument("--trigger-interval", type=float, default=2,
+                        help="secondes entre deux déclenchements, sans effet avec --once")
     options = parser.parse_args()
+    if options.trigger_interval <= 0:
+        parser.error("--trigger-interval doit être positif.")
     if options.reset:
         reset(OUTPUT, CHECKPOINT)
         print("Sortie et checkpoint supprimés.", flush=True)
@@ -208,7 +213,8 @@ def main():
     stop = threading.Event()
     signal.signal(signal.SIGINT, lambda *_: stop.set())
     try:
-        query = start_stream(spark, once=options.once)
+        query = start_stream(spark, once=options.once,
+                             trigger_interval=options.trigger_interval)
         print(f"Flux démarré, lecture de {INPUT}. Ctrl+C pour arrêter.", flush=True)
         durations = follow(query, stop)
         if durations:

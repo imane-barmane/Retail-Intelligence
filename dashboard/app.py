@@ -1645,60 +1645,206 @@ try:
             "issus de Spark Structured Streaming."
         )
 
-        st.markdown("""
-            <div class="status-panel">
-                <div class="status-title">
-                    <span class="status-dot"></span>
-                    En attente du flux Streaming
+        def read_stream():
+            """Lit les lots terminés, un par ligne, sans cache Streamlit."""
+            batches = []
+
+            # _SUCCESS est écrit par Spark à la fin d'un lot.
+            for marker in (
+                ROOT / "data/streaming/output/batches"
+            ).glob("batch_id=*/_SUCCESS"):
+
+                try:
+                    batch = pd.concat([
+                        pd.read_parquet(path)
+                        for path in marker.parent.glob("*.parquet")
+                    ])
+                except (OSError, ValueError):
+                    # Lot en cours de réécriture : lu à la prochaine actualisation.
+                    continue
+
+                batch["lot"] = int(marker.parent.name.split("=")[1])
+                batches.append(batch)
+
+            if not batches:
+                return None
+
+            return pd.concat(batches).sort_values("lot")
+
+        def status_panel(color, title, text):
+
+            st.markdown(
+                f"""
+                <div class="status-panel">
+                    <div class="status-title">
+                        <span class="status-dot"
+                              style="background:{color};"></span>
+                        {escape(title)}
+                    </div>
+                    <div class="status-text">
+                        {escape(text)}
+                    </div>
                 </div>
-                <div class="status-text">
-                    Le module Structured Streaming
-                    n'est pas encore connecté au dashboard.
-                    Aucune donnée fictive n'est affichée.
-                </div>
-            </div>
-        """, unsafe_allow_html=True)
-
-        section(
-            "Indicateurs du flux",
-            "Les valeurs seront disponibles après intégration."
-        )
-
-        a, b, c = st.columns(3)
-
-        with a:
-
-            kpi_card(
-                "CA du flux",
-                "—",
-                "💰",
-                PRIMARY,
-                "Chiffre d'affaires en temps réel"
+                """,
+                unsafe_allow_html=True
             )
 
-        with b:
+        # Seul ce fragment est relancé toutes les 5 secondes.
+        @st.fragment(run_every="5s")
+        def live_indicators():
 
-            kpi_card(
-                "Transactions",
-                "—",
-                "⚡",
-                SUCCESS,
-                "Transactions traitées"
+            batches = read_stream()
+
+            if batches is None:
+
+                status_panel(
+                    WARNING,
+                    "En attente du flux Streaming",
+                    "Aucun lot traité pour le moment. "
+                    "Aucune donnée fictive n'est affichée."
+                )
+
+                revenue = orders = units = "—"
+
+            else:
+
+                # Spark enregistre l'heure en UTC, affichée ici en heure locale.
+                last = (
+                    batches.traite_le.max()
+                    .tz_localize("UTC")
+                    .to_pydatetime()
+                    .astimezone()
+                )
+
+                age = (
+                    pd.Timestamp.now(tz="UTC") - last
+                ).total_seconds()
+
+                start = batches.date_min.min()
+                end = batches.date_max.max()
+
+                # Un lot entièrement invalide n'a pas de période.
+                if pd.isna(start) or pd.isna(end):
+                    period = "période indisponible"
+                else:
+                    period = (
+                        f"ventes du {start:%d/%m/%Y %H:%M} "
+                        f"au {end:%d/%m/%Y %H:%M}"
+                    )
+
+                status_panel(
+                    SUCCESS if age < 30 else WARNING,
+                    "Flux actif" if age < 30 else "Flux en pause",
+                    f"Dernier lot traité le {last:%d/%m/%Y à %H:%M:%S} · "
+                    f"Lots traités : {number(len(batches))} · {period}"
+                )
+
+                revenue = money(batches.chiffre_affaires.sum())
+                orders = number(batches.nb_transactions.sum())
+                units = number(batches.quantites_vendues.sum())
+
+            section(
+                "Indicateurs du flux",
+                "Cumul de tous les lots traités, actualisé toutes les 5 secondes."
             )
 
-        with c:
+            a, b, c = st.columns(3)
 
-            kpi_card(
-                "Unités vendues",
-                "—",
-                "📦",
-                PURPLE,
-                "Quantités du flux"
+            with a:
+
+                kpi_card(
+                    "CA du flux",
+                    revenue,
+                    "💰",
+                    PRIMARY,
+                    "Chiffre d'affaires en temps réel"
+                )
+
+            with b:
+
+                kpi_card(
+                    "Transactions",
+                    orders,
+                    "⚡",
+                    SUCCESS,
+                    "Transactions traitées"
+                )
+
+            with c:
+
+                kpi_card(
+                    "Unités vendues",
+                    units,
+                    "📦",
+                    PURPLE,
+                    "Quantités du flux"
+                )
+
+            if batches is None:
+                return
+
+            section(
+                "Activité du flux",
+                "Chiffre d'affaires de chaque lot traité par Spark."
             )
+
+            fig = px.area(
+                batches.assign(
+                    ca=batches.chiffre_affaires.astype(float)
+                ),
+                x="lot",
+                y="ca",
+                markers=True,
+                title="Chiffre d'affaires par lot",
+                color_discrete_sequence=[PRIMARY],
+                labels={
+                    "lot": "Lot",
+                    "ca": "Chiffre d'affaires (GBP)"
+                }
+            )
+
+            fig.update_traces(
+                line=dict(
+                    color=PRIMARY,
+                    width=3
+                ),
+                fillcolor="rgba(37, 99, 235, 0.12)",
+                hovertemplate=(
+                    "<b>Lot %{x}</b><br>"
+                    "CA : %{y:,.2f} £"
+                    "<extra></extra>"
+                )
+            )
+
+            fig.update_xaxes(tickformat="d")
+
+            chart(fig, height=360)
+
+            section(
+                "Qualité du flux",
+                "Lignes reçues = vente + retour + autres + invalides."
+            )
+
+            quality = [
+                ("Reçues", "lignes_recues"),
+                ("Vente", "lignes_vente"),
+                ("Retour", "lignes_retour"),
+                ("Autres", "lignes_autres"),
+                ("Invalides", "lignes_invalides")
+            ]
+
+            for col, (label, column) in zip(
+                st.columns(len(quality)),
+                quality
+            ):
+
+                col.metric(label, number(batches[column].sum()))
+
+        live_indicators()
 
         section(
             "Architecture Streaming",
-            "Pipeline prévu pour l'intégration du flux."
+            "Pipeline du flux, du fichier JSON au dashboard."
         )
 
         steps = [
@@ -1717,14 +1863,8 @@ try:
 
                 pipeline_step(*step)
 
-        st.info(
-            "Le contrat de sortie du Streaming doit être "
-            "validé avec la responsable du module avant "
-            "de connecter les visualisations dynamiques."
-        )
-
         banner(
-            "Les indicateurs Streaming seront conservés "
+            "Les indicateurs Streaming sont conservés "
             "séparément des données historiques."
         )
 

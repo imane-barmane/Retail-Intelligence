@@ -11,4 +11,6 @@ Ouvrir http://localhost:8501. Spark et MySQL ne sont pas nécessaires pour les v
 
 Tests : `python -m pytest dashboard/test_data.py -q`.
 
-Streaming : interface d'attente uniquement, en attendant le contrat de sortie de l'équipe. Aucun flux fictif. Validation : compilation et tests unitaires des calculs réalisés dans l'environnement de livraison; lancement Streamlit et lecture Parquet à vérifier localement car les dépendances correspondantes ne sont pas disponibles dans cet environnement.
+Streaming : la page « Temps réel » lit les lots terminés de `data/streaming/output/batches/` et s'actualise toutes les 5 secondes. Elle affiche les KPI cumulés, le chiffre d'affaires par lot et la qualité du flux. Sans lot disponible, elle reste en attente, sans donnée fictive. Le flux n'est jamais additionné à l'historique. Lancement et contrat de sortie : [module streaming](../streaming/README.md).
+
+Validation : compilation et tests unitaires des calculs réalisés dans l'environnement de livraison; lancement Streamlit et lecture Parquet à vérifier localement car les dépendances correspondantes ne sont pas disponibles dans cet environnement.

@@ -20,6 +20,7 @@ Projet académique d’analyse distribuée des transactions d’un commerce en l
 3. Le pipeline prépare les transactions et les référentiels, écrit les Parquet Snappy et les valide par relecture avant publication.
 4. Les modules aval lisent les Parquet. Les technologies prévues sont Spark MLlib et NumPy pour le calcul, Structured Streaming pour le flux, Streamlit et Plotly pour le tableau de bord, Pandas et PyArrow pour ses tables et lectures locales, et pytest pour les tests.
 5. Spark SQL calcule les KPI depuis les Parquet. Deux sorties indépendantes sont disponibles, les [six exports Dashboard](data/analytics/README.md) et les [six tables MySQL](docs/mysql_integration.md). Le flux temps réel reste séparé.
+6. Un simulateur dépose des ventes en JSON. Spark Structured Streaming calcule les KPI de chaque lot, affichés par la page « Temps réel » du tableau de bord. Voir le [module Structured Streaming](streaming/README.md).
 
 **[Guide Data Engineering et Spark SQL](docs/data_engineering.md)** — exécution, contrôles, rapprochement des volumes, audit, hypothèses et interfaces aval.
 
@@ -72,8 +73,8 @@ Activer le venv sous Windows avec `./.venv/Scripts/Activate.ps1` ou sous macOS a
 
 ```sh
 python -m pip install ruff==0.17.8
-python -m ruff check data_engineering tests test_spark.py
-python -m compileall -q data_engineering tests test_spark.py
+python -m ruff check data_engineering streaming tests test_spark.py
+python -m compileall -q data_engineering streaming tests test_spark.py
 python -m pytest -q tests
 python data_engineering/audit_quantities.py
 python data_engineering/mysql_integration.py --offline
@@ -85,11 +86,12 @@ python data_engineering/mysql_integration.py --offline
 data_engineering/    Téléchargement, conversion, analyses, préparation et export
 data/processed/      Sept datasets Parquet et documentation des schémas
 data/analytics/      Six agrégats et classements historiques pour le Dashboard
+data/streaming/      Échantillon JSON du flux, entrées et sorties locales ignorées
 libs/                Instructions Connector/J, pilote local ignoré
 data/raw/            Classeur et CSV régénérés localement, ignorés par Git
 results/             Rapports de contrôle et d’analyse
 machine_learning/    Module de segmentation et de Machine Learning
-streaming/           Module Structured Streaming
+streaming/           Simulateur, job Structured Streaming et démonstration
 dashboard/           Module Streamlit et visualisations
 tests/               Tests des modules
 docs/                Documentation d’équipe
@@ -148,6 +150,18 @@ python data_engineering/export_kpis.py
 ```
 
 Arrêter la séquence si une commande échoue. Le script save_parquet.py valide ses données en zone temporaire puis remplace les fichiers publiés. Le rapport d’analyse enregistre les chemins du CSV sous la forme relative `data/raw/online_retail_II.csv` dans les plans Spark. Avant de partager des rapports régénérés, vérifier qu’ils ne contiennent ni chemins absolus locaux ni secrets. Sous Windows, un `Access denied` peut apparaître à l’arrêt de la passerelle Java. Vérifier le code de sortie et la présence des artefacts validés.
+
+## Flux temps réel
+
+Sous Windows, avec Java 21 et Hadoop local configurés, lancer la démonstration complète depuis la racine :
+
+```powershell
+.\streaming\demo.ps1
+```
+
+Le script supprime les données du flux précédent, puis ouvre le job Spark, le dashboard et le simulateur. Avec `-Reprise`, il conserve tout et continue. Les tests du flux demandent aussi cette configuration et prennent quelques minutes.
+
+[Commandes, contrat de sortie et reprise](streaming/README.md) · [Architecture, résultats mesurés et limites](docs/streaming.md)
 
 ## MySQL et JDBC
 

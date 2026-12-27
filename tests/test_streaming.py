@@ -1,14 +1,17 @@
 """Tests du module streaming, dans des dossiers temporaires."""
 
 import json
+import threading
 from collections import Counter
 from datetime import date
 from decimal import Decimal
 
 import pandas as pd
 import pytest
+from pyspark.errors import StreamingQueryException
 
 from streaming import simulator
+from streaming import stream_processing as job
 
 FIELDS = ["invoice", "stock_code", "description", "quantity", "invoice_date",
           "unit_price", "customer_id", "country"]
@@ -179,3 +182,196 @@ def test_simulateur_ctrl_c(invoices, tmp_path, monkeypatch, capsys):
     simulator.main()  # L'interruption est interceptée, sans trace d'erreur.
     assert "Simulateur arrêté" in capsys.readouterr().out
     assert [path.name for path in tmp_path.iterdir()] == ["batch_00001.json"]
+
+
+# Job Spark : des lots de 100 factures gardent les tests rapides.
+
+@pytest.fixture(scope="module")
+def spark():
+    session = job.build_spark()
+    yield session
+    session.stop()
+
+
+@pytest.fixture(scope="module")
+def december(invoices, tmp_path_factory):
+    """Décembre 2011 complet, sans ligne invalide."""
+    folder = tmp_path_factory.mktemp("decembre")
+    assert simulator.simulate(invoices, folder, interval=0, invoices_per_batch=100) == 11
+    return folder
+
+
+def run_job(spark, source, folder):
+    """Traite tous les fichiers présents puis s'arrête."""
+    job.start_stream(spark, source, folder / "sortie", folder / "checkpoint", once=True) \
+        .awaitTermination()
+
+
+def read_output(folder):
+    """Renvoie une ligne par lot, triée, après avoir contrôlé les dossiers et les comptages."""
+    paths = sorted((folder / "sortie" / "batches").iterdir(), key=lambda p: int(p.name.split("=")[1]))
+    assert [path.name for path in paths] == [f"batch_id={i}" for i in range(len(paths))]
+    assert all((path / "_SUCCESS").exists() for path in paths)
+    frames = [pd.read_parquet(next(path.glob("*.parquet"))) for path in paths]
+    assert all(len(frame) == 1 for frame in frames)
+    result = pd.concat(frames, ignore_index=True)
+    assert (result.lignes_recues == result.lignes_vente + result.lignes_retour
+            + result.lignes_autres + result.lignes_invalides).all()
+    return result
+
+
+def check_december(result):
+    assert result.chiffre_affaires.sum() == Decimal("614490.920")
+    assert result.nb_transactions.sum() == 816
+    assert result.quantites_vendues.sum() == 312_647
+    assert result.lignes_vente.sum() == 24_753
+    assert result.lignes_retour.sum() == 359
+    assert result.lignes_autres.sum() == 135
+    assert result.montant_retours.sum() == Decimal("-205089.270")
+    assert result.date_min.min() == pd.Timestamp("2011-12-01 08:12:00")
+    assert result.date_max.max() == pd.Timestamp("2011-12-09 12:50:00")
+
+
+def line_counts(source):
+    return sorted(len(path.read_text(encoding="utf-8").splitlines())
+                  for path in source.glob("batch_*.json"))
+
+
+def test_job_decembre_complet(spark, december, tmp_path):
+    folder = tmp_path / "été d'essai"  # Espace, accent et apostrophe dans le chemin.
+    run_job(spark, december, folder)
+    result = read_output(folder)
+    check_december(result)
+    assert result.lignes_invalides.sum() == 0 and result.lignes_recues.sum() == 25_247
+    # Un fichier JSON donne exactement un lot.
+    assert sorted(result.lignes_recues) == line_counts(december)
+
+
+def test_job_lignes_invalides(spark, invoices, tmp_path):
+    source = tmp_path / "entree"
+    simulator.simulate(invoices, source, interval=0, invoices_per_batch=100, invalid_rate=0.05)
+    run_job(spark, source, tmp_path)
+    result = read_output(tmp_path)
+    check_december(result)
+    assert result.lignes_invalides.sum() == len(read_batches(source)[1]) > 1_000
+    assert sorted(result.lignes_recues) == line_counts(source)
+
+
+def test_job_arret_et_reprise(spark, invoices, tmp_path):
+    source = tmp_path / "entree"
+    simulator.simulate(invoices, source, interval=0, invoices_per_batch=100, max_batches=4)
+    run_job(spark, source, tmp_path)
+    first = read_output(tmp_path)
+    assert len(first) == 4
+    simulator.simulate(invoices, source, interval=0, invoices_per_batch=100)
+    run_job(spark, source, tmp_path)
+    result = read_output(tmp_path)
+    assert len(result) == 11
+    check_december(result)
+    # Les quatre premiers lots n'ont pas été recalculés.
+    assert (result.traite_le[:4] == first.traite_le).all()
+
+
+def test_job_panne_apres_ecriture(spark, december, tmp_path, monkeypatch):
+    process_batch = job.process_batch
+
+    def failing(rows, batch_id, output):
+        process_batch(rows, batch_id, output)
+        if batch_id == 3:
+            raise RuntimeError("panne simulée")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(job, "process_batch", failing)
+        with pytest.raises(StreamingQueryException, match="panne simulée"):
+            run_job(spark, december, tmp_path)
+    # Le lot 3 est écrit, mais le checkpoint ne l'a pas validé : il sera rejoué.
+    before = read_output(tmp_path)
+    assert len(before) == 4
+    assert not (tmp_path / "checkpoint" / "commits" / "3").exists()
+    run_job(spark, december, tmp_path)
+    result = read_output(tmp_path)
+    check_december(result)
+    assert len(result) == 11 and result.traite_le[3] > before.traite_le[3]
+
+
+def test_job_arret_demande(spark, invoices, tmp_path):
+    """Le drapeau levé par Ctrl+C arrête le flux continu sans laisser de lot à moitié traité."""
+    source, stop = tmp_path / "entree", threading.Event()
+    simulator.simulate(invoices, source, interval=0, invoices_per_batch=100, max_batches=2)
+    query = job.start_stream(spark, source, tmp_path / "sortie", tmp_path / "checkpoint")
+    threading.Timer(1, stop.set).start()
+    job.follow(query, stop)
+    assert not query.isActive and query.exception() is None
+    written = len(list((tmp_path / "sortie" / "batches").glob("*/_SUCCESS")))
+    assert written == len([p for p in (tmp_path / "checkpoint" / "commits").iterdir() if p.name.isdigit()])
+
+
+def test_job_lots_sans_vente(spark, invoices, tmp_path):
+    """Un lot d'annulations, puis un lot entièrement invalide : 0 et jamais null."""
+    source = tmp_path / "entree"
+    assert invoices[0][0].startswith("C")
+    simulator.simulate(invoices, source, interval=0, invoices_per_batch=1, max_batches=1)
+    run_job(spark, source, tmp_path)
+    simulator.write_batch(source, 2, simulator.invalid_lines(2, 6, 1))
+    run_job(spark, source, tmp_path)
+    result = read_output(tmp_path)
+    for column in ("chiffre_affaires", "nb_transactions", "quantites_vendues", "lignes_vente"):
+        assert list(result[column]) == [0, 0]
+    assert result.montant_retours[0] < 0 and result.montant_retours[1] == 0
+    assert list(result.lignes_invalides) == [0, 6]
+    assert pd.isna(result.date_min[1])  # Aucune ligne valide, donc aucune période.
+
+
+def test_job_nettoyage(spark, tmp_path):
+    """Identifiants normalisés, et ligne illisible écartée même si ses montants sont lisibles."""
+    event = {"invoice": " 5000a ", "stock_code": " 85123a ", "description": "SAC", "quantity": 2,
+             "invoice_date": "2011-12-01T10:00:00", "unit_price": "1.255", "customer_id": "  ",
+             "country": " France "}
+    lines = [event, {**event, "invoice": "5000A"}, {**event, "stock_code": "post"},
+             {**event, "unit_price": "0.000"}, {**event, "invoice_date": "hier"}]
+    simulator.write_batch(tmp_path, 1, [json.dumps(line) for line in lines])
+    rows = job.clean(spark.read.schema(job.SCHEMA).json(tmp_path.as_posix())).collect()
+    assert [row.transaction_type for row in rows] == ["sale", "sale", "adjustment", "zero_price", "invalid"]
+    assert (rows[0].invoice, rows[0].stock_code, rows[0].customer_id, rows[0].country) \
+        == ("5000A", "85123A", None, "France")
+    assert rows[0].amount == Decimal("2.510")
+
+
+def make_state(folder, written=(), planned=(), committed=()):
+    output, checkpoint = folder / "sortie", folder / "checkpoint"
+    for number in written:
+        path = output / "batches" / f"batch_id={number}"
+        path.mkdir(parents=True)
+        (path / "_SUCCESS").touch()
+    for name, numbers in (("offsets", planned), ("commits", committed)):
+        (checkpoint / name).mkdir(parents=True)
+        for number in numbers:
+            (checkpoint / name / str(number)).touch()
+    return output, checkpoint
+
+
+@pytest.mark.parametrize("state", [
+    {},                                                         # premier démarrage
+    {"planned": [0]},                                           # panne pendant le premier lot
+    {"written": [0, 1], "planned": [0, 1], "committed": [0, 1]},  # arrêt normal
+    {"written": [0, 1], "planned": [0, 1], "committed": [0]},     # panne avant validation
+])
+def test_job_etat_coherent(tmp_path, state):
+    job.check_state(*make_state(tmp_path, **state))
+
+
+@pytest.mark.parametrize("state", [
+    {"written": [0, 1]},                                        # sortie sans checkpoint
+    {"written": [0]},                                           # même cas, un seul lot
+    {"planned": [0, 1], "committed": [0, 1]},                   # checkpoint sans sortie
+    {"written": [0, 2], "planned": [0, 1, 2], "committed": [0, 1, 2]},  # lot manquant
+])
+def test_job_etat_incoherent(tmp_path, state):
+    with pytest.raises(job.IncoherentState, match="--reset"):
+        job.check_state(*make_state(tmp_path, **state))
+
+
+def test_job_reset(tmp_path):
+    output, checkpoint = make_state(tmp_path, written=[0], planned=[0], committed=[0])
+    job.reset(output, checkpoint)
+    assert not output.exists() and not checkpoint.exists()
